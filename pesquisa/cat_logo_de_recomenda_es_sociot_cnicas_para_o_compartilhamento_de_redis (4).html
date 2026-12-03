@@ -1,0 +1,2214 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Catálogo de Recomendações Sociotécnicas para o Compartilhamento de REDIs</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-page: #f8fafc;
+      --bg-surface: #ffffff;
+      --bg-subtle: #f1f5f9;
+      --text-primary: #0f172a;
+      --text-secondary: #334155;
+      --text-muted: #64748b;
+      --border-color: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --accent: #0284c7;
+      --accent-hover: #0369a1;
+      --focus-ring: #0284c7;
+      --base-font-size: 16px;
+      --line-height-factor: 1.6;
+
+      /* Dimensões */
+      --dim-plat-bg: #e0f2fe;
+      --dim-plat-text: #0369a1;
+      --dim-plat-border: #0284c7;
+
+      --dim-rec-bg: #dcfce7;
+      --dim-rec-text: #15803d;
+      --dim-rec-border: #16a34a;
+
+      --dim-part-bg: #fef3c7;
+      --dim-part-text: #b45309;
+      --dim-part-border: #d97706;
+    }
+
+    [data-theme="dark"] {
+      --bg-page: #0b1120;
+      --bg-surface: #1e293b;
+      --bg-subtle: #293548;
+      --text-primary: #f8fafc;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --border-color: #334155;
+      --border-strong: #475569;
+      --accent: #38bdf8;
+      --accent-hover: #7dd3fc;
+      --focus-ring: #38bdf8;
+
+      --dim-plat-bg: #0c4a6e;
+      --dim-plat-text: #bae6fd;
+      --dim-plat-border: #38bdf8;
+
+      --dim-rec-bg: #14532d;
+      --dim-rec-text: #bbf7d0;
+      --dim-rec-border: #4ade80;
+
+      --dim-part-bg: #78350f;
+      --dim-part-text: #fde68a;
+      --dim-part-border: #fbbf24;
+    }
+
+    [data-theme="contrast"] {
+      --bg-page: #000000;
+      --bg-surface: #000000;
+      --bg-subtle: #121212;
+      --text-primary: #ffffff;
+      --text-secondary: #ffff00;
+      --text-muted: #00ffff;
+      --border-color: #ffffff;
+      --border-strong: #ffffff;
+      --accent: #ffff00;
+      --accent-hover: #00ffff;
+      --focus-ring: #ffff00;
+
+      --dim-plat-bg: #000000;
+      --dim-plat-text: #00ffff;
+      --dim-plat-border: #00ffff;
+
+      --dim-rec-bg: #000000;
+      --dim-rec-text: #00ff00;
+      --dim-rec-border: #00ff00;
+
+      --dim-part-bg: #000000;
+      --dim-part-text: #ffff00;
+      --dim-part-border: #ffff00;
+    }
+
+    html {
+      font-size: var(--base-font-size);
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      line-height: var(--line-height-factor);
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    [data-wide-spacing="true"] main p,
+    [data-wide-spacing="true"] main h2,
+    [data-wide-spacing="true"] main h3,
+    [data-wide-spacing="true"] main li,
+    [data-wide-spacing="true"] main label,
+    [data-wide-spacing="true"] #conteudo-principal p,
+    [data-wide-spacing="true"] #conteudo-principal h1,
+    [data-wide-spacing="true"] #conteudo-principal li,
+    [data-wide-spacing="true"] footer p,
+    [data-wide-spacing="true"] footer pre {
+      line-height: 1.95 !important;
+      letter-spacing: 0.03em;
+      word-spacing: 0.08em;
+    }
+
+    .surface-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-color);
+    }
+
+    .surface-subtle {
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+    }
+
+    .text-sec { color: var(--text-secondary); }
+    .text-mut { color: var(--text-muted); }
+
+    *:focus-visible {
+      outline: 3px solid var(--focus-ring);
+      outline-offset: 2px;
+    }
+
+    /* Barra superior compacta */
+    .a11y-bar {
+      min-height: 44px;
+      background-color: var(--bg-surface);
+      border-bottom: 1px solid var(--border-color);
+      backdrop-filter: blur(8px);
+    }
+
+    .a11y-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      padding: 0.3rem 0.55rem;
+      border-radius: 6px;
+      font-size: 12px;
+      line-height: 1.2;
+      color: var(--text-secondary);
+      background: transparent;
+      border: 1px solid transparent;
+      white-space: nowrap;
+      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .a11y-item:hover {
+      background-color: var(--bg-subtle);
+      color: var(--text-primary);
+    }
+
+    .a11y-item[aria-pressed="true"],
+    .a11y-item[aria-expanded="true"] {
+      color: var(--text-primary);
+      font-weight: 600;
+      background-color: var(--bg-subtle);
+      border-color: var(--border-strong);
+    }
+
+    [data-theme="contrast"] .a11y-item {
+      color: #ffffff;
+    }
+
+    [data-theme="contrast"] .a11y-item:hover {
+      background-color: #222222;
+      color: #ffff00;
+    }
+
+    [data-theme="contrast"] .a11y-item[aria-pressed="true"],
+    [data-theme="contrast"] .a11y-item[aria-expanded="true"] {
+      background-color: #ffff00;
+      color: #000000;
+      border-color: #ffff00;
+    }
+
+    .a11y-divider {
+      width: 1px;
+      height: 16px;
+      background-color: var(--border-strong);
+      opacity: 0.6;
+    }
+
+    /* Pílulas de filtro rápido */
+    .quick-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.35rem 0.75rem;
+      border-radius: 9999px;
+      font-size: 12px;
+      font-weight: 500;
+      background-color: var(--bg-surface);
+      color: var(--text-secondary);
+      border: 1px solid var(--border-color);
+      white-space: nowrap;
+      transition: all 0.15s ease;
+      cursor: pointer;
+    }
+
+    .quick-pill:hover {
+      border-color: var(--border-strong);
+      color: var(--text-primary);
+    }
+
+    .quick-pill[aria-pressed="true"] {
+      background-color: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+      font-weight: 600;
+    }
+
+    [data-theme="contrast"] .quick-pill[aria-pressed="true"] {
+      background-color: #ffff00;
+      color: #000000;
+      border-color: #ffff00;
+    }
+
+    /* Badges */
+    .badge-plat {
+      background-color: var(--dim-plat-bg);
+      color: var(--dim-plat-text);
+      border: 1px solid var(--dim-plat-border);
+    }
+    .badge-rec {
+      background-color: var(--dim-rec-bg);
+      color: var(--dim-rec-text);
+      border: 1px solid var(--dim-rec-border);
+    }
+    .badge-part {
+      background-color: var(--dim-part-bg);
+      color: var(--dim-part-text);
+      border: 1px solid var(--dim-part-border);
+    }
+
+    .border-left-plat { border-left: 5px solid var(--dim-plat-border); }
+    .border-left-rec { border-left: 5px solid var(--dim-rec-border); }
+    .border-left-part { border-left: 5px solid var(--dim-part-border); }
+
+    /* Compensação da barra fixa ao rolar para um card */
+    .rec-card,
+    #conteudo-principal,
+    #painel-filtros,
+    #search-input,
+    #area-resultados {
+      scroll-margin-top: 64px;
+    }
+
+    /* Destaque temporário ao navegar da Matriz ou Deep Link */
+    @keyframes cardPulse {
+      0% { box-shadow: 0 0 0 3px var(--focus-ring); }
+      75% { box-shadow: 0 0 0 4px var(--focus-ring); }
+      100% { box-shadow: 0 0 0 0 transparent; }
+    }
+    .card-highlight {
+      animation: cardPulse 2s ease-out;
+    }
+
+    @media print {
+      .no-print { display: none !important; }
+      body {
+        background: #ffffff !important;
+        color: #000000 !important;
+        font-size: 11pt !important;
+      }
+      .surface-card {
+        border: 1px solid #999 !important;
+        break-inside: avoid;
+        margin-bottom: 12pt;
+      }
+      .rec-details { display: block !important; }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Barra Superior Compacta -->
+  <nav aria-label="Barra de Navegação e Acessibilidade" class="no-print a11y-bar sticky top-0 z-40 px-4 sm:px-6 flex items-center">
+    <div class="max-w-6xl w-full mx-auto flex items-center justify-between gap-3 py-1.5">
+      <!-- Esquerda: Identificação Institucional + Âncoras -->
+      <div class="flex items-center gap-2 sm:gap-3 min-w-0">
+        <span class="text-[11px] font-bold uppercase tracking-wider text-mut whitespace-nowrap">PPGINF / UFPR</span>
+        <span class="a11y-divider hidden sm:inline-block" aria-hidden="true"></span>
+        <div class="hidden sm:flex items-center gap-1">
+          <a href="#conteudo-principal" class="a11y-item" data-shortcut-num="1" title="Ir para o conteúdo principal (Alt+1)">
+            <span>Conteúdo</span>
+            <kbd data-kbd-num="1" class="text-[10px] px-1 rounded surface-subtle text-mut font-mono">Alt+1</kbd>
+          </a>
+          <a href="#search-input" class="a11y-item" data-shortcut-num="2" title="Ir para busca e filtros (Alt+2)">
+            <span>Busca</span>
+            <kbd data-kbd-num="2" class="text-[10px] px-1 rounded surface-subtle text-mut font-mono">Alt+2</kbd>
+          </a>
+          <a href="#area-resultados" class="a11y-item" data-shortcut-num="3" title="Ir para as recomendações (Alt+3)">
+            <span>Recomendações</span>
+            <kbd data-kbd-num="3" class="text-[10px] px-1 rounded surface-subtle text-mut font-mono">Alt+3</kbd>
+          </a>
+        </div>
+      </div>
+
+      <!-- Direita: Menu Unificado de Acessibilidade -->
+      <div class="relative flex items-center gap-1.5" id="a11y-wrapper">
+        <button
+          type="button"
+          id="btn-a11y-menu"
+          aria-expanded="false"
+          aria-controls="popover-a11y"
+          class="a11y-item cursor-pointer border font-medium"
+          style="border-color: var(--border-color);"
+        >
+          <svg class="w-4 h-4 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="12" cy="4.5" r="1.5"/>
+            <path d="M5 8h14M12 8v5m0 0-3 6m3-6 3 6"/>
+          </svg>
+          <span class="pointer-events-none">Acessibilidade</span>
+          <span id="a11y-theme-pill" class="hidden sm:inline-block text-[10px] px-1.5 py-0.5 rounded surface-subtle text-mut pointer-events-none">Claro</span>
+        </button>
+
+        <!-- Popover de Acessibilidade -->
+        <div
+          id="popover-a11y"
+          role="dialog"
+          aria-label="Configurações de acessibilidade"
+          class="hidden absolute right-0 top-full mt-2 w-72 surface-card rounded-xl shadow-xl p-4 z-50 space-y-4 text-xs"
+        >
+          <div>
+            <p class="font-bold uppercase tracking-wider text-mut mb-2 text-[11px]">Tema e Contraste</p>
+            <div class="grid grid-cols-3 gap-1.5" role="group" aria-label="Modo de contraste">
+              <button type="button" onclick="setTheme('light')" id="btn-theme-light" aria-pressed="true" class="a11y-item justify-center cursor-pointer border" style="border-color: var(--border-color);">Claro</button>
+              <button type="button" onclick="setTheme('dark')" id="btn-theme-dark" aria-pressed="false" class="a11y-item justify-center cursor-pointer border" style="border-color: var(--border-color);">Escuro</button>
+              <button type="button" onclick="setTheme('contrast')" id="btn-theme-contrast" aria-pressed="false" class="a11y-item justify-center cursor-pointer border" style="border-color: var(--border-color);">Alto Contraste</button>
+            </div>
+          </div>
+
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <p class="font-bold uppercase tracking-wider text-mut text-[11px]">Tamanho do Texto</p>
+              <span id="font-size-readout" class="text-mut font-mono">16px</span>
+            </div>
+            <div class="grid grid-cols-3 gap-1.5" role="group" aria-label="Tamanho da fonte">
+              <button type="button" onclick="changeFontSize(-1)" aria-label="Diminuir fonte" class="a11y-item justify-center font-semibold cursor-pointer border" style="border-color: var(--border-color);">A-</button>
+              <button type="button" onclick="resetFontSize()" aria-label="Tamanho padrão da fonte" class="a11y-item justify-center cursor-pointer border" style="border-color: var(--border-color);">A</button>
+              <button type="button" onclick="changeFontSize(1)" aria-label="Aumentar fonte" class="a11y-item justify-center font-semibold cursor-pointer border" style="border-color: var(--border-color);">A+</button>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between pt-2 border-t" style="border-color: var(--border-color);">
+            <span class="font-medium text-sec">Espaçamento ampliado</span>
+            <button type="button" onclick="toggleLineSpacing()" id="btn-spacing" aria-pressed="false" class="a11y-item cursor-pointer border" style="border-color: var(--border-color);">
+              Desativado
+            </button>
+          </div>
+
+          <div class="flex items-center justify-between pt-2 border-t" style="border-color: var(--border-color);">
+            <span id="shortcuts-label" class="font-medium text-sec">Atalhos (Alt + 1/2/3)</span>
+            <button type="button" onclick="toggleShortcuts()" id="btn-shortcuts" aria-pressed="true" class="a11y-item cursor-pointer border" style="border-color: var(--border-color);">
+              Ativos
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Cabeçalho Minimalista e Didático -->
+  <section id="conteudo-principal" tabindex="-1" class="max-w-6xl w-full mx-auto px-4 sm:px-6 pt-7 pb-5">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+      <div class="max-w-2xl space-y-2.5">
+        <h1 class="text-2xl sm:text-3xl font-bold tracking-tight">
+          Catálogo de Recomendações Sociotécnicas para o compartilhamento de REDIs
+        </h1>
+        <p class="text-sec text-sm sm:text-base">
+          Este catálogo reúne 40 recomendações sociotécnicas concebidas para tornar plataformas educacionais — como a
+          <a href="https://mecred.mec.gov.br" target="_blank" rel="noopener noreferrer" class="underline hover:opacity-80 inline-flex items-center gap-0.5" title="Abrir MEC RED em nova aba">
+            MEC RED<svg class="w-3 h-3 inline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          </a>
+          — ambientes adequados ao compartilhamento de Recursos Educacionais Digitais Inclusivos (REDIs).
+          As recomendações são organizadas transversalmente nas
+          <button
+            type="button"
+            id="btn-toggle-guide"
+            onclick="toggleGuide()"
+            aria-expanded="false"
+            aria-controls="conceptual-guide"
+            class="text-xs sm:text-sm font-semibold inline-flex items-center gap-1 hover:underline cursor-pointer"
+            style="color: var(--accent);"
+          >
+            <span id="guide-btn-label">Dimensões</span>
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          </button>
+          Plataforma, Recursos e Partes Interessadas e nos 3 Níveis da Cebola Semiótica (Técnico, Formal e Informal), com justificativa e checklist de verificação para equipes técnicas, educadores e gestores.
+        </p>
+      </div>
+
+      <!-- Progresso Compacto -->
+      <div class="surface-card rounded-xl px-4 py-3 sm:min-w-[260px] shrink-0">
+        <div class="flex items-center justify-between text-xs font-semibold mb-1.5">
+          <span class="text-mut">Checklist verificado</span>
+          <span id="stat-checked" aria-live="polite">0 / 108 (0%)</span>
+        </div>
+        <div class="w-full h-2 rounded-full surface-subtle overflow-hidden" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress-bar-container">
+          <div id="progress-bar-fill" class="h-full bg-sky-600 transition-all duration-300" style="width: 0%"></div>
+        </div>
+        <div class="flex justify-between items-center mt-2 text-[11px] text-mut">
+          <span>Salvo no navegador</span>
+          <button type="button" onclick="confirmResetChecklist()" class="no-print underline hover:opacity-80 cursor-pointer">Limpar</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Guia Conceitual Expansível -->
+    <div id="conceptual-guide" class="hidden mt-5 surface-card rounded-xl p-5 text-xs sm:text-sm space-y-4">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="space-y-2">
+          <h2 class="font-bold text-sm uppercase tracking-wider text-mut">Entenda as 3 Dimensões das recomendações</h2>
+          <ul class="space-y-2 text-sec">
+            <li class="flex items-start gap-2">
+              <span class="px-2 py-0.5 rounded badge-plat font-semibold text-xs shrink-0">Plataforma</span>
+              <span>Infraestrutura tecnológica, interface, busca, metadados e espaços de interação do repositório (23 recomendações).</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="px-2 py-0.5 rounded badge-rec font-semibold text-xs shrink-0">Recursos</span>
+              <span>Características técnicas, pedagógicas e linguísticas mínimas que os recursos educacionais devem ter para serem considerados REDIs digitais publicados (11 recomendações).</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="px-2 py-0.5 rounded badge-part font-semibold text-xs shrink-0">Partes Interessadas</span>
+              <span>Práticas de formação, governança, co-design e avaliação envolvendo equipes de desenvolvimento, docentes e gestores (6 recomendações).</span>
+            </li>
+          </ul>
+        </div>
+        <div class="space-y-2">
+          <h2 class="font-bold text-sm uppercase tracking-wider text-mut">Entenda os 3 Níveis da Cebola Semiótica</h2>
+          <ul class="space-y-2 text-sec">
+            <li><strong>Técnico (Núcleo):</strong> Artefatos, formatos de arquivo, desempenho, responsividade e tecnologias assistivas (18 recomendações).</li>
+            <li><strong>Formal (Regras):</strong> Padrões de metadados, fluxos de homologação, licenças abertas, termos de uso e políticas institucionais (12 recomendações).</li>
+            <li><strong>Informal (Cultura):</strong> Práticas colaborativas, mediação pedagógica, saberes locais, tutoriais e escuta contínua (10 recomendações).</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Barra de Comando Priorizada -->
+  <section id="painel-filtros" aria-label="Busca e filtros" class="no-print max-w-6xl w-full mx-auto px-4 sm:px-6 pb-5 space-y-3">
+
+    <!-- Linha Principal: Busca + Controles Secundários + Exportação -->
+    <div class="flex flex-col md:flex-row gap-2.5">
+      <div class="relative flex-1">
+        <label for="search-input" class="sr-only">Buscar recomendações</label>
+        <input
+          type="search"
+          id="search-input"
+          placeholder="Buscar por código (REC-P01) ou termo (Libras, offline, Moodle, metadados)..."
+          class="w-full pl-10 pr-20 py-2.5 rounded-xl surface-card text-sm sm:text-base shadow-xs"
+          oninput="applyFilters()"
+        />
+        <svg class="w-4 h-4 text-mut absolute left-3.5 top-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <button
+          type="button"
+          id="btn-clear-search"
+          onclick="clearSearch()"
+          class="hidden absolute right-2 top-2 px-2 py-1 rounded-lg surface-subtle text-xs font-semibold hover:opacity-80 cursor-pointer"
+        >
+          Limpar
+        </button>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2 shrink-0">
+        <button
+          type="button"
+          id="btn-toggle-filters"
+          onclick="toggleFilterDrawer()"
+          aria-expanded="false"
+          aria-controls="filter-drawer"
+          class="px-3.5 py-2.5 rounded-xl surface-card font-semibold text-xs sm:text-sm inline-flex items-center gap-2 hover:opacity-85 cursor-pointer"
+        >
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>
+          <span>Filtros</span>
+          <span id="active-filters-badge" class="hidden px-1.5 py-0.5 text-[11px] rounded-full bg-sky-600 text-white font-bold">0</span>
+        </button>
+
+        <button
+          type="button"
+          id="btn-toggle-view"
+          onclick="toggleViewMode()"
+          aria-pressed="false"
+          class="px-3.5 py-2.5 rounded-xl surface-card font-semibold text-xs sm:text-sm inline-flex items-center gap-2 hover:opacity-85 cursor-pointer"
+        >
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+          <span id="view-mode-label">Matriz</span>
+        </button>
+
+        <div class="relative" id="export-wrapper">
+          <button
+            type="button"
+            id="btn-export-menu"
+            aria-expanded="false"
+            aria-controls="popover-export"
+            class="px-3.5 py-2.5 rounded-xl surface-subtle font-medium text-xs sm:text-sm inline-flex items-center gap-1.5 hover:opacity-85 cursor-pointer"
+          >
+            <svg class="w-4 h-4 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            <span class="pointer-events-none">Exportar</span>
+          </button>
+
+          <div
+            id="popover-export"
+            class="hidden absolute right-0 mt-2 w-60 surface-card rounded-xl shadow-xl py-1.5 z-50 text-xs sm:text-sm"
+            role="menu"
+          >
+            <button type="button" id="btn-export-csv" role="menuitem" class="w-full text-left px-4 py-2.5 hover:opacity-75 font-medium cursor-pointer flex items-center gap-2">
+              <span>Baixar planilha (.CSV)</span>
+            </button>
+            <button type="button" id="btn-export-print" role="menuitem" class="w-full text-left px-4 py-2.5 hover:opacity-75 font-medium cursor-pointer flex items-center gap-2">
+              <span>Imprimir / Salvar PDF</span>
+            </button>
+            <div class="my-1 border-t" style="border-color: var(--border-color);"></div>
+            <button type="button" id="btn-export-json" role="menuitem" class="w-full text-left px-4 py-2.5 hover:opacity-75 font-medium cursor-pointer flex items-center gap-2">
+              <span>Exportar progresso (.JSON)</span>
+            </button>
+            <button type="button" id="btn-import-json" role="menuitem" class="w-full text-left px-4 py-2.5 hover:opacity-75 font-medium cursor-pointer flex items-center gap-2">
+              <span>Importar progresso (.JSON)</span>
+            </button>
+          </div>
+          <input type="file" id="import-json-input" accept=".json,application/json" class="hidden" />
+        </div>
+      </div>
+    </div>
+
+    <!-- Pílulas de Acesso Rápido (Dimensão & Perfil) -->
+    <div class="flex flex-wrap items-center gap-2 pt-0.5" aria-label="Filtros rápidos por dimensão e perfil">
+      <div class="flex flex-wrap items-center gap-1.5" role="group" aria-label="Filtrar por Dimensão">
+        <span class="text-[11px] font-bold uppercase tracking-wider text-mut mr-1">Dimensão:</span>
+        <button type="button" onclick="setQuickDim('Todas')" data-quick-dim="Todas" aria-pressed="true" class="quick-pill">Todas (40)</button>
+        <button type="button" onclick="setQuickDim('Plataforma')" data-quick-dim="Plataforma" aria-pressed="false" class="quick-pill">Plataforma (23)</button>
+        <button type="button" onclick="setQuickDim('Recursos')" data-quick-dim="Recursos" aria-pressed="false" class="quick-pill">Recursos (11)</button>
+        <button type="button" onclick="setQuickDim('Partes Interessadas')" data-quick-dim="Partes Interessadas" aria-pressed="false" class="quick-pill">Partes Interessadas (6)</button>
+      </div>
+
+      <span class="a11y-divider hidden lg:inline-block" aria-hidden="true"></span>
+
+      <div class="flex flex-wrap items-center gap-1.5" role="group" aria-label="Filtrar por Perfil">
+        <span class="text-[11px] font-bold uppercase tracking-wider text-mut mr-1">Perfil:</span>
+        <button type="button" onclick="setQuickPerfil('Todos')" data-quick-perfil="Todos" aria-pressed="true" class="quick-pill">Todos</button>
+        <button type="button" onclick="setQuickPerfil('Equipe Técnica')" data-quick-perfil="Equipe Técnica" aria-pressed="false" class="quick-pill">Equipe Técnica</button>
+        <button type="button" onclick="setQuickPerfil('Professores/Autores')" data-quick-perfil="Professores/Autores" aria-pressed="false" class="quick-pill">Educadores</button>
+        <button type="button" onclick="setQuickPerfil('Gestores')" data-quick-perfil="Gestores" aria-pressed="false" class="quick-pill">Gestores</button>
+      </div>
+    </div>
+
+    <!-- Gaveta de Filtros Combináveis -->
+    <div id="filter-drawer" class="hidden surface-card rounded-xl p-4 sm:p-5 space-y-4">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+        <div>
+          <label for="filter-perfil" class="block text-xs font-semibold text-mut mb-1">Visão por Perfil</label>
+          <select id="filter-perfil" onchange="applyFilters(true)" class="w-full p-2.5 rounded-lg surface-subtle text-sm font-medium">
+            <option value="Todos">Todos (40)</option>
+            <option value="Equipe Técnica">Equipe Técnica (28)</option>
+            <option value="Professores/Autores">Professores / Autores (15)</option>
+            <option value="Gestores">Gestores (12)</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="filter-dimensao" class="block text-xs font-semibold text-mut mb-1">Dimensão</label>
+          <select id="filter-dimensao" onchange="applyFilters(true)" class="w-full p-2.5 rounded-lg surface-subtle text-sm font-medium">
+            <option value="Todas">Todas as Dimensões (40)</option>
+            <option value="Plataforma">Plataforma (23)</option>
+            <option value="Recursos">Recursos (11)</option>
+            <option value="Partes Interessadas">Partes Interessadas (6)</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="filter-nivel" class="block text-xs font-semibold text-mut mb-1">Nível da Cebola Semiótica</label>
+          <select id="filter-nivel" onchange="applyFilters(true)" class="w-full p-2.5 rounded-lg surface-subtle text-sm font-medium">
+            <option value="Todos">Todos os Níveis (40)</option>
+            <option value="Técnico">Técnico — Artefatos (18)</option>
+            <option value="Formal">Formal — Regras (12)</option>
+            <option value="Informal">Informal — Cultura (10)</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="filter-status" class="block text-xs font-semibold text-mut mb-1">Status do Checklist</label>
+          <select id="filter-status" onchange="applyFilters(true)" class="w-full p-2.5 rounded-lg surface-subtle text-sm font-medium">
+            <option value="Todos">Todos os status</option>
+            <option value="Pendente">Não iniciados</option>
+            <option value="Em andamento">Em andamento</option>
+            <option value="Concluido">Concluídos</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t text-xs" style="border-color: var(--border-color);">
+        <span class="text-mut">Combine os seletores acima para filtrar por múltiplos critérios simultaneamente.</span>
+        <button type="button" onclick="resetAllFilters()" class="font-semibold underline text-mut hover:opacity-80 cursor-pointer">
+          Resetar todos os filtros
+        </button>
+      </div>
+    </div>
+
+    <!-- Barra de Status, Expandir Tudo e Chips Ativos -->
+    <div class="flex flex-wrap items-center justify-between gap-2 pt-1 text-xs sm:text-sm">
+      <div class="flex flex-wrap items-center gap-3">
+        <div id="results-summary" class="font-semibold text-sec" aria-live="polite">
+          Exibindo 40 de 40 recomendações
+        </div>
+        <div class="flex items-center gap-1.5">
+          <button type="button" id="btn-expand-all" onclick="expandCollapseAll(true)" class="px-2.5 py-1 rounded-lg surface-subtle text-xs font-semibold hover:opacity-80 cursor-pointer">
+            Expandir tudo
+          </button>
+          <button type="button" id="btn-collapse-all" onclick="expandCollapseAll(false)" class="hidden px-2.5 py-1 rounded-lg surface-subtle text-xs font-semibold hover:opacity-80 cursor-pointer">
+            Ocultar detalhes
+          </button>
+        </div>
+      </div>
+      <div id="active-chips" class="flex flex-wrap items-center gap-1.5"></div>
+    </div>
+  </section>
+
+  <!-- Área Principal de Conteúdo -->
+  <main id="area-resultados" tabindex="-1" class="max-w-6xl w-full mx-auto px-4 sm:px-6 pb-16 flex-1">
+    <div id="cards-container" class="space-y-3.5"></div>
+
+    <div id="matrix-container" class="hidden overflow-x-auto">
+      <div class="surface-card rounded-xl p-4 sm:p-6">
+        <div class="mb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <h2 class="text-base sm:text-lg font-bold">Matriz Transversal: Cebola Semiótica × Dimensões</h2>
+            <p class="text-xs sm:text-sm text-sec">Clique em qualquer recomendação para abrir sua justificativa e checklist diretamente na lista.</p>
+          </div>
+        </div>
+        <table class="w-full border-collapse text-left text-xs sm:text-sm">
+          <thead>
+            <tr class="surface-subtle">
+              <th class="p-3 border" style="border-color: var(--border-strong); width: 16%;">Nível Semiótico</th>
+              <th class="p-3 border" style="border-color: var(--border-strong); width: 28%;">Plataforma (23)</th>
+              <th class="p-3 border" style="border-color: var(--border-strong); width: 28%;">Recursos (11)</th>
+              <th class="p-3 border" style="border-color: var(--border-strong); width: 28%;">Partes Interessadas (6)</th>
+            </tr>
+          </thead>
+          <tbody id="matrix-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div id="empty-state" class="hidden surface-card rounded-xl p-10 text-center space-y-3">
+      <p class="text-base sm:text-lg font-bold">Nenhuma recomendação encontrada</p>
+      <p class="text-xs sm:text-sm text-sec">Tente ajustar os termos de busca ou limpar os filtros ativos.</p>
+      <button type="button" onclick="resetAllFilters()" class="px-4 py-2 rounded-xl surface-subtle font-semibold text-xs sm:text-sm cursor-pointer">
+        Exibir todas as 40 recomendações
+      </button>
+    </div>
+  </main>
+
+  <!-- Toast de Feedback Discreto -->
+  <div
+    id="toast"
+    role="status"
+    aria-live="polite"
+    class="no-print fixed bottom-5 right-5 z-50 px-4 py-2.5 rounded-xl surface-card shadow-lg text-xs sm:text-sm font-medium opacity-0 pointer-events-none transition-opacity duration-200"
+  ></div>
+
+  <!-- Modal de Confirmação Acessível -->
+  <div id="modal-backdrop" class="hidden fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="surface-card rounded-2xl max-w-md w-full p-6 shadow-xl">
+      <h2 id="modal-title" class="text-lg font-bold mb-2">Limpar checklist?</h2>
+      <p class="text-sm text-sec mb-6">Todas as marcações de verificação salvas neste navegador serão removidas.</p>
+      <div class="flex justify-end gap-3">
+        <button type="button" onclick="closeModal()" class="px-4 py-2 rounded-xl surface-subtle text-sm font-semibold cursor-pointer">Cancelar</button>
+        <button type="button" id="modal-confirm-btn" class="px-4 py-2 rounded-xl bg-red-600 text-white text-sm font-semibold hover:bg-red-700 cursor-pointer">Limpar tudo</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Rodapé Completo (Autoria, Citação, Licença e Links) -->
+  <footer class="no-print surface-card border-t py-8 px-4 sm:px-6 text-xs text-sec">
+    <div class="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
+      <div class="space-y-2">
+        <p class="font-bold text-sm" style="color: var(--text-primary);">
+          Catálogo Interativo de Recomendações Sociotécnicas para Compartilhamento de REDIs
+        </p>
+        <p>
+          Pesquisa de Doutorado de <strong>Krissia Mikaelly Lopes Menezes</strong> (PPGINF / UFPR — Orientação: Prof. Dr. Roberto Pereira e Profa. Dra. Amanda Melo).
+        </p>
+        <div class="flex flex-wrap items-center gap-3 pt-1 text-mut">
+          <a href="https://creativecommons.org/licenses/by-nc/4.0/deed.pt-br" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 font-medium px-2 py-0.5 rounded surface-subtle underline hover:opacity-80" title="Atribuição-NãoComercial 4.0 Internacional: uso permitido com crédito, vedado para fins comerciais">
+            Licença CC BY-NC 4.0 (Não Comercial)
+          </a>
+          <a href="https://github.com/krissiamenezes/pesquisa" target="_blank" rel="noopener noreferrer" class="underline hover:opacity-80 inline-flex items-center gap-1" title="Abrir repositório no GitHub em nova aba">
+            Repositório no GitHub
+            <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="surface-subtle rounded-xl p-3.5 space-y-2">
+        <div class="flex items-center justify-between gap-2">
+          <span class="font-bold uppercase tracking-wider text-mut text-[11px]">Como citar este catálogo</span>
+          <div class="flex items-center gap-1" role="group" aria-label="Formato da citação">
+            <button type="button" onclick="setCitationFormat('abnt')" id="btn-cite-abnt" aria-pressed="true" class="a11y-item cursor-pointer">ABNT</button>
+            <button type="button" onclick="setCitationFormat('bibtex')" id="btn-cite-bibtex" aria-pressed="false" class="a11y-item cursor-pointer">BibTeX</button>
+            <button type="button" onclick="copyCitation()" class="px-2 py-1 rounded-md bg-sky-600 text-white font-semibold hover:bg-sky-700 cursor-pointer text-[11px]">
+              Copiar
+            </button>
+          </div>
+        </div>
+        <pre id="citation-text" class="text-[11px] font-mono whitespace-pre-wrap break-words text-sec leading-relaxed"></pre>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // =========================================================================
+    // BASE DE DADOS COMPLETA: 40 RECOMENDAÇÕES SOCIOTÉCNICAS
+    // =========================================================================
+    const RECOMMENDATIONS = [
+      {
+        id: "REC-P01",
+        dimensao: "Plataforma",
+        nivel: "Técnico",
+        perfis: ["Equipe Técnica"],
+        titulo: "Disponibilizar modo offline com sincronização automática para possibilitar o acesso e o uso da plataforma em regiões com conectividade intermitente ou ausente",
+        origem: "Ciclos 2 e 4; HU03; NIC.BR (2025)",
+        justificativa: "A infraestrutura tecnológica no Brasil ainda é muito desigual, deixando escolas, comunidades rurais, ribeirinhas e quilombolas sem conexão estável, o que inviabiliza a navegação e pode provocar o abandono da plataforma. O suporte a operações offline com sincronização automática quando houver rede disponível possibilita a universalidade do acesso e o uso da plataforma.",
+        checklist: [
+          "Possibilita armazenar localmente recursos e coleções para consulta sem internet.",
+          "Sincroniza automaticamente alterações, envios e registros assim que uma conexão estiver disponível.",
+          "Informa o estado de sincronização ao usuário."
+        ]
+      },
+      {
+        id: "REC-P02",
+        dimensao: "Plataforma",
+        nivel: "Técnico",
+        perfis: ["Equipe Técnica"],
+        titulo: "Otimizar o desempenho para reduzir o consumo de dados e processamento exigido nas operações para atender dispositivos com baixos recursos tecnológicos e redes de baixa largura de banda",
+        origem: "Ciclo 4; HU01, HU02; NIC.BR (2025)",
+        justificativa: "Muitas escolas públicas brasileiras possuem computadores com capacidade de processamento limitada e conexões de internet lentas ou compartilhadas. Páginas pesadas e buscas demoradas consomem o pacote de dados e provocam travamentos ou o abandono do uso.",
+        checklist: [
+          "Otimiza consultas e carregamento dos resultados de busca com paginação.",
+          "Comprime mídias e miniaturas (thumbnails) sem perda de legibilidade.",
+          "Mantém tempo de resposta fluido em conexões limitadas e dispositivos com baixos recursos tecnológicos."
+        ]
+      },
+      {
+        id: "REC-P03",
+        dimensao: "Plataforma",
+        nivel: "Técnico",
+        perfis: ["Equipe Técnica"],
+        titulo: "Garantir a responsividade da plataforma para que todas as funcionalidades possam ser acessadas com conforto visual e tátil em diversos tamanhos de telas",
+        origem: "Ciclos 2 e 4; HU01; MeTA (Princípios 1 e 2); Menezes e Pereira (2022); NIC.BR (2025)",
+        justificativa: "O acesso à internet no Brasil ocorre principalmente por dispositivos móveis, como smartphones e tablets. Quando uma interface não se adéqua a telas menores, elementos sobrepostos, textos cortados e botões difíceis de acionar prejudicam pessoas com dificuldades motoras ou de visão e inviabilizam o uso cotidiano.",
+        checklist: [
+          "Adapta elementos visuais, menus e formulários a diferentes resoluções de tela sem sobreposição de componentes ou necessidade de rolagem lateral.",
+          "Dimensiona botões e áreas sensíveis ao toque com tamanho e espaçamento adequados para evitar cliques acidentais."
+        ]
+      },
+      {
+        id: "REC-P04",
+        dimensao: "Plataforma",
+        nivel: "Técnico",
+        perfis: ["Equipe Técnica"],
+        titulo: "Possibilitar navegação via teclado e compatibilidade com tecnologias assistivas para assegurar o uso autônomo da plataforma sem dependência de mouse",
+        origem: "Ciclos 1, 2 e 4; HU01, HU07; MeTA (Princípios 1, 3 e 4); Alhosban et al. (2024); Ayuso-del Puerto e Gutiérrez-Esteban (2022); Menezes e Pereira (2022)",
+        justificativa: "Pessoas com deficiência visual ou com limitações motoras frequentemente utilizam o computador exclusivamente pelo teclado, com auxílio de leitores de tela ou periféricos de tecnologia assistiva. Quando a interface possui ordem de tabulação e foco confusos ou elementos sem semântica adequada, esses usuários ficam impedidos de acessar funcionalidades básicas.",
+        checklist: [
+          "Possibilita alcançar e acionar todas as funcionalidades via teclado em ordem lógica e linear.",
+          "Direciona o primeiro atalho (Tab) à página de acessibilidade ou ao conteúdo principal.",
+          "Mantém indicador de foco visual nítido em todos os elementos interativos.",
+          "Garante compatibilidade semântica com leitores de tela, simuladores de teclado e outros periféricos de tecnologia assistiva."
+        ]
+      },
+      {
+        id: "REC-P05",
+        dimensao: "Plataforma",
+        nivel: "Técnico",
+        perfis: ["Equipe Técnica"],
+        titulo: "Flexibilizar os mecanismos de entrada e acionamento para acomodar diferentes perfis motores e de comunicação sem exigir voz, gestos complexos ou uso das duas mãos",
+        origem: "Ciclo 3; MeTA (Princípios 1, 2, 6 e 7); Menezes e Pereira (2022)",
+        justificativa: "Nem todos os usuários conseguem utilizar as duas mãos simultaneamente, realizar gestos precisos na tela ou acionar comandos por voz, seja por limitações motoras, tremores ou dificuldades na fala, seja por estarem em ambientes ruidosos ou silenciosos.",
+        checklist: [
+          "Elimina comandos que dependam exclusivamente de voz, gestos complexos ou pressionamento simultâneo de múltiplas teclas.",
+          "Suporta operação monomanual e o uso confortável por destros e canhotos.",
+          "Possibilita ajustar a sensibilidade e a taxa de repetição das teclas ou toques."
+        ]
+      },
+      {
+        id: "REC-P06",
+        dimensao: "Plataforma",
+        nivel: "Técnico",
+        perfis: ["Equipe Técnica"],
+        titulo: "Disponibilizar atalhos de acessibilidade diretos e personalizáveis para facilitar o acesso às áreas principais da plataforma e reduzir o esforço físico repetitivo",
+        origem: "Ciclos 2 e 4; HU07, HU08; MeTA (Princípios 3 e 6); Menezes e Pereira (2022)",
+        justificativa: "Navegar por menus, cabeçalhos e filtros repetitivos a cada mudança de página exige um esforço físico e cognitivo desnecessário, especialmente para pessoas com fadiga motora, restrições de mobilidade ou que utilizam leitores de tela e teclados.",
+        checklist: [
+          "Disponibiliza barra de acessibilidade com atalhos diretos para o conteúdo principal, menu, busca e mapa do site.",
+          "Possibilita configurar atalhos personalizados para funções recorrentes na plataforma.",
+          "Possibilita retomar atividades e pesquisas a partir do ponto em que foram interrompidas."
+        ]
+      },
+      {
+        id: "REC-P07",
+        dimensao: "Plataforma",
+        nivel: "Técnico",
+        perfis: ["Equipe Técnica"],
+        titulo: "Possibilitar que o contraste, brilho e ampliação da tela sejam personalizados para atender pessoas com baixa visão, fotossensibilidade ou daltonismo",
+        origem: "Ciclos 1, 2 e 4; MeTA (Princípio 2); Alhosban et al. (2024); Chimbo et al. (2021); Menezes e Pereira (2022)",
+        justificativa: "Pessoas com baixa visão, sensibilidade à luz, enxaquecas ou daltonismo enfrentam desconforto visual e dificuldade de leitura quando a interface apresenta cores rígidas, brilho excessivo ou textos que não podem ser ampliados.",
+        checklist: [
+          "Possibilita alternar entre modos claro, escuro e alto contraste.",
+          "Possibilita ajustar o brilho da interface.",
+          "Suporta ampliação (zoom) da tela sem quebra de layout, sobreposição de elementos ou corte de texto.",
+          "Disponibiliza informações codificadas por cor com ícones, padrões ou rótulos textuais."
+        ]
+      },
+      {
+        id: "REC-P08",
+        dimensao: "Plataforma",
+        nivel: "Técnico",
+        perfis: ["Equipe Técnica"],
+        titulo: "Disponibilizar configurações de ajustes de fonte e controle de estímulos cognitivos para reduzir a sobrecarga visual e mental durante a leitura e navegação na plataforma",
+        origem: "Ciclos 2 e 4; HU05, HU06; MeTA (Princípios 2 e 5); Menezes e Pereira (2022)",
+        justificativa: "Textos muito pequenos, linhas apertadas e interfaces com muitas animações ou elementos visuais concorrentes dificultam a concentração e provocam fadiga mental, afetando especialmente pessoas com dislexia, TDAH, autismo, baixa visão ou dificuldades de leitura.",
+        checklist: [
+          "Possibilita ajustar o tamanho da fonte.",
+          "Possibilita ajustar o espaçamento entre linhas sem prejudicar a estrutura ou a fluidez da leitura.",
+          "Possibilita ativar ou desativar animações e movimentos automáticos na tela.",
+          "Possibilita ocultar elementos secundários ou distratores para manter o foco na tarefa principal."
+        ]
+      },
+      {
+        id: "REC-P09",
+        dimensao: "Plataforma",
+        nivel: "Técnico",
+        perfis: ["Equipe Técnica"],
+        titulo: "Disponibilizar mecanismos de prevenção, aviso e reversão de erros para aumentar a segurança e o controle do usuário sobre suas ações na plataforma",
+        origem: "Ciclos 1, 2 e 4; MeTA (Princípios 1 e 5); Alhosban et al. (2024); Ayuso-del Puerto e Gutiérrez-Esteban (2022); Menezes e Pereira (2022)",
+        justificativa: "Erros de digitação, cliques acidentais ou falhas no preenchimento de formulários acontecem com frequência. Quando a plataforma não avisa claramente o que aconteceu, não oferece sugestões de correção ou impede que uma ação seja revertida, o usuário sente insegurança ou fica bloqueado na tarefa.",
+        checklist: [
+          "Exibe mensagens de confirmação antes da execução de ações críticas ou irreversíveis.",
+          "Possibilita desfazer ações recentes ou retornar facilmente ao estado anterior após falhas (como buscas sem resultados).",
+          "Fornece feedback visual, textual e sonoro claro para indicar erros, alertas e conclusões de tarefas.",
+          "Oferece correção ortográfica e predição de termos no campo de busca."
+        ]
+      },
+      {
+        id: "REC-P10",
+        dimensao: "Plataforma",
+        nivel: "Técnico",
+        perfis: ["Equipe Técnica"],
+        titulo: "Possibilitar a visualização direta dos recursos na própria plataforma, sem exigir o download prévio ou a instalação de softwares externos",
+        origem: "Ciclo 2; Rodrigues et al. (2019)",
+        justificativa: "Muitas pessoas acessam a plataforma utilizando dispositivos móveis com pouca memória disponível, computadores compartilhados com restrições de instalação ou conexões móveis com pacotes de dados limitados.",
+        checklist: [
+          "Exibe documentos (como PDF e apresentações), imagens, áudios e vídeos diretamente na página do recurso sem obrigar o download.",
+          "Possibilita navegar pelas páginas, slides ou seções do material na própria interface."
+        ]
+      },
+      {
+        id: "REC-P11",
+        dimensao: "Plataforma",
+        nivel: "Técnico",
+        perfis: ["Equipe Técnica"],
+        titulo: "Disponibilizar controles de mídia e gestão de tempo para assegurar que os usuários tenham autonomia sobre o ritmo de consumo de conteúdos audiovisuais e sobre o tempo exigido na realização de tarefas e interações",
+        origem: "Ciclo 2; MeTA (Princípio 2); Alhosban et al. (2024); Ayuso-del Puerto e Gutiérrez-Esteban (2022); Chimbo et al. (2021); Rodrigues et al. (2019); Menezes e Pereira (2022)",
+        justificativa: "Cada pessoa possui um ritmo próprio para assistir a vídeos, ouvir áudios, ler textos ou preencher formulários, especialmente quem utiliza leitores de tela, possui limitações motoras, dificuldades de atenção ou precisa de mais tempo para processar informações.",
+        checklist: [
+          "Oferece controles acessíveis para pausar, retomar, avançar, retroceder e ajustar a velocidade de reprodução de áudios, vídeos e leitores de tela.",
+          "Evita a reprodução automática de conteúdos sonoros ou audiovisuais sem o consentimento prévio do usuário.",
+          "Possibilita pausas livres durante o uso, bem como ajustar, estender ou desativar limites de tempo nas tarefas."
+        ]
+      },
+      {
+        id: "REC-P12",
+        dimensao: "Plataforma",
+        nivel: "Técnico",
+        perfis: ["Equipe Técnica"],
+        titulo: "Suportar upload de múltiplos arquivos no cadastro e na visualização para possibilitar que um único registro reúna diferentes formatos e versões acessíveis sem fragmentar o recurso",
+        origem: "Ciclo 4; HU04; Rodrigues et al. (2019)",
+        justificativa: "Um recurso educacional digital inclusivo precisa articular diferentes arquivos (editáveis, PDF, vídeo em Libras, áudio, modelos 3D e guias de impressão). Restringir o cadastro a um único arquivo fragmenta o recurso na biblioteca.",
+        checklist: [
+          "Possibilita anexar múltiplos arquivos complementares em um mesmo cadastro (como documento editável, PDF, vídeo em Libras, áudio, modelo 3D e guia de impressão).",
+          "Possibilita alternar entre os diferentes modos de apresentação e realizar o download individual ou conjunto dos arquivos vinculados ao recurso."
+        ]
+      },
+      {
+        id: "REC-P13",
+        dimensao: "Plataforma",
+        nivel: "Formal",
+        perfis: ["Equipe Técnica", "Gestores"],
+        titulo: "Automatizar e padronizar o preenchimento de metadados para qualificar a descrição e a indexação dos recursos, explicitando suas características desde o cadastro",
+        origem: "Ciclos 2 e 4; Chimbo et al. (2021); Rodrigues et al. (2019)",
+        justificativa: "Quando um recurso é cadastrado sem informações sobre suas características ou apresenta links inativos, os usuários precisam baixar diversos arquivos até descobrir se o recurso atende às suas necessidades.",
+        checklist: [
+          "Incorpora descritores e metadados padronizados de acessibilidade (presença de Libras, audiodescrição, legendas, texto alternativo e formato editável) no formulário de cadastro do recurso.",
+          "Automatiza, sempre que possível, a detecção e o preenchimento de metadados a partir dos arquivos enviados ou importados.",
+          "Exige ou orienta o preenchimento dos metadados essenciais durante importações de repositórios externos.",
+          "Sinaliza recursos com links quebrados aos autores e os oculta dos resultados da busca até que o acesso seja restabelecido."
+        ]
+      },
+      {
+        id: "REC-P14",
+        dimensao: "Plataforma",
+        nivel: "Formal",
+        perfis: ["Equipe Técnica", "Gestores"],
+        titulo: "Adotar fluxo de submissão e homologação com orientações para apoiar os usuários durante a publicação de recursos sem criar barreiras burocráticas que desestimulem o uso da plataforma",
+        origem: "Ciclos 2, 3 e 4; Rodrigues et al. (2019)",
+        justificativa: "Quando a plataforma não orienta o preenchimento do formulário de cadastro de recursos ou impõe exigências rígidas sem suporte, os autores enfrentam dificuldades que resultam em cadastros incompletos ou na desistência.",
+        checklist: [
+          "Oferece formulário de envio em etapas guiadas acompanhado de dicas sobre critérios de acessibilidade e catalogação.",
+          "Realiza verificação de requisitos inclusivos antes da publicação final do recurso na biblioteca.",
+          "Notifica os autores sempre que o preenchimento de novos campos ou ajustes de acessibilidade forem necessários nos recursos já publicados."
+        ]
+      },
+      {
+        id: "REC-P15",
+        dimensao: "Plataforma",
+        nivel: "Formal",
+        perfis: ["Equipe Técnica"],
+        titulo: "Disponibilizar filtros de acessibilidade e busca flexível para que os usuários possam refinar e personalizar a busca por recursos conforme suas demandas",
+        origem: "Ciclos 2 e 4; Chimbo et al. (2021); Rodrigues et al. (2019)",
+        justificativa: "Encontrar materiais adequados a estudantes com deficiência ou necessidades específicas torna-se demorado e frustrante quando a busca considera apenas palavras-chave ou perde os filtros selecionados ao navegar entre páginas.",
+        checklist: [
+          "Disponibiliza filtros por critérios de acessibilidade e formatos abertos.",
+          "Implementa a combinação de filtros por meio de conectivos lógicos (AND/OR).",
+          "Oferece opção para limpar a palavra-chave e refazer a busca.",
+          "Mantém os parâmetros e filtros selecionados ativos ao navegar pelas páginas de resultados."
+        ]
+      },
+      {
+        id: "REC-P16",
+        dimensao: "Plataforma",
+        nivel: "Formal",
+        perfis: ["Equipe Técnica", "Gestores"],
+        titulo: "Possibilitar a interoperabilidade com AVAs para integrar a plataforma aos sistemas utilizados no cotidiano das escolas e redes de ensino",
+        origem: "Ciclos 2 e 4; Quadro de Avaliação",
+        justificativa: "Escolas, universidades e redes de ensino organizam suas atividades pedagógicas em ambientes virtuais próprios. Baixar e reenviar manualmente gera retrabalho e risco de perda de versões atualizadas ou metadados de acessibilidade.",
+        checklist: [
+          "Disponibiliza mecanismos de integração e incorporação direta de recursos em AVAs (como o Moodle) e canais de comunicação docente.",
+          "Possibilita que o usuário visualize e interaja com o material dentro de seu ambiente de estudo sem precisar abandoná-lo ou realizar novo acesso na plataforma."
+        ]
+      },
+      {
+        id: "REC-P17",
+        dimensao: "Plataforma",
+        nivel: "Formal",
+        perfis: ["Equipe Técnica", "Gestores"],
+        titulo: "Disponibilizar Termos de Uso em linguagem simples e acessível para assegurar que as regras, condições de uso e direitos autorais da plataforma sejam compreendidos sem barreiras jurídicas ou linguísticas",
+        origem: "Ciclo 1; MeTA (Princípio 1); Menezes e Pereira (2022)",
+        justificativa: "Documentos legais redigidos em linguagem jurídica e complexa dificultam a compreensão sobre licenças de uso, responsabilidades e direitos autorais, afetando pessoas com diferentes níveis de escolaridade e pessoas surdas que têm a Libras como primeira língua.",
+        checklist: [
+          "Apresenta os Termos de Uso de forma objetiva, em linguagem simples e de fácil localização na interface.",
+          "Disponibiliza uma versão resumida com as informações prioritárias e link direto para o documento completo.",
+          "Oferece a versão resumida traduzida em Libras."
+        ]
+      },
+      {
+        id: "REC-P18",
+        dimensao: "Plataforma",
+        nivel: "Formal",
+        perfis: ["Equipe Técnica", "Gestores"],
+        titulo: "Garantir transparência, privacidade e autonomia no armazenamento de dados para que os usuários tenham controle sobre a coleta, o uso e o compartilhamento de suas informações pessoais",
+        origem: "Ciclo 4; HU13; MeTA (Princípio 1); Rodrigues et al. (2019); Menezes e Pereira (2022)",
+        justificativa: "Quando o sistema não esclarece quais informações são coletadas ou expõe dados confidenciais na tela, compromete a segurança dos usuários, especialmente em computadores compartilhados ou durante o uso de leitores de tela em voz alta.",
+        checklist: [
+          "Informa de forma clara quais dados pessoais são armazenados, editados ou compartilhados e a finalidade de seu uso.",
+          "Possibilita configurar a exibição ou ocultação de dados confidenciais durante a leitura ou navegação em tela.",
+          "Garante autonomia para os usuários gerenciarem suas informações e excluírem suas contas de forma definitiva."
+        ]
+      },
+      {
+        id: "REC-P19",
+        dimensao: "Plataforma",
+        nivel: "Informal",
+        perfis: ["Equipe Técnica"],
+        titulo: "Disponibilizar espaços de interação social e homologação colaborativa para promover vínculos de troca entre as partes interessadas e fortalecer o compartilhamento e reuso de recursos",
+        origem: "Ciclos 2 e 4; HU11; Ayuso-del Puerto e Gutiérrez-Esteban (2022); Rodrigues et al. (2019)",
+        justificativa: "O reuso e a adaptação de recursos educacionais digitais ganham qualidade quando os usuários conseguem dialogar sobre suas experiências de uso em diferentes contextos inclusivos.",
+        checklist: [
+          "Disponibiliza fóruns de discussão, comentários, avaliações e espaços de troca síncrona ou assíncrona vinculados aos recursos e coleções.",
+          "Exibe sugestões de recursos semanticamente relacionados na página de visualização.",
+          "Possibilita seguir perfis e recomendar recursos para outros usuários."
+        ]
+      },
+      {
+        id: "REC-P20",
+        dimensao: "Plataforma",
+        nivel: "Informal",
+        perfis: ["Equipe Técnica"],
+        titulo: "Disponibilizar ajuda e tutoriais em múltiplos formatos com orientações sobre o uso da plataforma de maneira acessível e de fácil localização",
+        origem: "Ciclos 1, 3 e 4; HU10; MeTA (Princípios 1 e 2); Ayuso-del Puerto e Gutiérrez-Esteban (2022); Rodrigues et al. (2019); Menezes e Pereira (2022)",
+        justificativa: "Dúvidas sobre como buscar, cadastrar ou adaptar recursos surgem com frequência. Quando a ajuda está oculta ou restrita a manuais textuais extensos, o usuário enfrenta barreiras para compreender os fluxos da biblioteca.",
+        checklist: [
+          "Disponibiliza tutoriais passo a passo e orientações sobre o funcionamento da plataforma em local visível e de fácil acesso na interface.",
+          "Apresenta instruções e procedimentos sobre quando e como solicitar suporte em texto de linguagem simples, áudio e vídeo com janela de Libras."
+        ]
+      },
+      {
+        id: "REC-P21",
+        dimensao: "Plataforma",
+        nivel: "Informal",
+        perfis: ["Equipe Técnica"],
+        titulo: "Sinalizar a disponibilidade de formatos alternativos para tornar visível, antes mesmo do acesso ao recurso, a existência de versões acessíveis e de arquivos em formatos editáveis para personalização de acordo com a realidade do usuário",
+        origem: "Ciclos 1, 2 e 4; HU12; MeTA (Princípios 1 e 2); Chimbo et al. (2021); Menezes e Pereira (2022)",
+        justificativa: "Quando a interface não evidencia quais recursos possuem versões acessíveis ou arquivos passíveis de edição, os usuários precisam abrir cada registro individualmente para descobrir se ele atende às suas necessidades.",
+        checklist: [
+          "Exibe ícones ou selos padronizados, visíveis e acompanhados de descrição textual indicando a disponibilidade de Libras, legendas, audiodescrição ou Braille em todos os locais onde o recurso é listado.",
+          "Sinaliza explicitamente quando o recurso está disponível em formatos abertos ou editáveis (como .docx, .pptx, .odt ou .odp) para adaptações locais."
+        ]
+      },
+      {
+        id: "REC-P22",
+        dimensao: "Plataforma",
+        nivel: "Informal",
+        perfis: ["Equipe Técnica"],
+        titulo: "Exibir avisos de redirecionamento em links para assegurar previsibilidade na navegação ao informar antecipadamente o destino e eventuais saídas do ambiente da plataforma",
+        origem: "Ciclo 2; MeTA (Princípio 1); Menezes e Pereira (2022)",
+        justificativa: "Quando um link apresenta rótulos genéricos ou redireciona o usuário para páginas externas sem aviso prévio, ocorre perda de contexto e desorientação, afetando especialmente usuários de leitores de tela e pessoas com dificuldades cognitivas.",
+        checklist: [
+          "Atribui rótulos descritivos e contextualizados aos links, evitando textos genéricos como 'clique aqui' ou 'saiba mais'.",
+          "Exibe avisos visuais e textuais explícitos sempre que um link direcionar o usuário para portais, repositórios ou sistemas externos."
+        ]
+      },
+      {
+        id: "REC-P23",
+        dimensao: "Plataforma",
+        nivel: "Informal",
+        perfis: ["Equipe Técnica", "Gestores"],
+        titulo: "Disponibilizar canais acessíveis para coleta contínua de feedback e reporte de barreiras pelos usuários para subsidiar o aprimoramento constante da plataforma e dos recursos",
+        origem: "Ciclos 3 e 4; Rodrigues et al. (2019); Johnson e Abumeeiz (2023)",
+        justificativa: "Mesmo após testes de homologação com a equipe técnica, barreiras de acessibilidade ou problemas de adequação pedagógica podem surgir durante o uso cotidiano em diferentes dispositivos e contextos escolares.",
+        checklist: [
+          "Disponibiliza opção acessível e de fácil localização nas páginas da plataforma e nos registros de recursos para que os usuários reportem barreiras de acessibilidade, falhas técnicas ou sugestões de melhoria.",
+          "Possibilita o envio de feedback em múltiplos formatos (texto simples, áudio ou vídeo) para respeitar diferentes perfis de comunicação.",
+          "Encaminha automaticamente os relatos à equipe responsável e informa o estado de atendimento ao usuário."
+        ]
+      },
+      {
+        id: "REC-R01",
+        dimensao: "Recursos",
+        nivel: "Técnico",
+        perfis: ["Professores/Autores"],
+        titulo: "Disponibilizar conteúdo textual e sonoro equivalente em recursos visuais para garantir que informações gráficas sejam compreensíveis por pessoas cegas, com baixa visão ou em conexões que não carregam imagens",
+        origem: "Ciclos 1 a 4; HU09; MeTA (Princípios 1 e 4); Alhosban et al. (2024); Ayuso-del Puerto e Gutiérrez-Esteban (2022); Chimbo et al. (2021); Menezes e Pereira (2022)",
+        justificativa: "Quando imagens, gráficos e esquemas não possuem descrição textual adequada, leitores de tela ignoram a informação, impedindo que estudantes cegos ou com baixa visão acessem o conteúdo em igualdade de condições e prejudicando também usuários em conexões lentas.",
+        checklist: [
+          "Inclui texto alternativo conciso e contextualizado em imagens, fotografias e ícones informativos.",
+          "Fornece descrição textual detalhada para elementos visuais complexos, como gráficos, tabelas, mapas e diagramas.",
+          "Oferece suporte à leitura por voz humana gravada ou por meio de conversão texto-voz integrada."
+        ]
+      },
+      {
+        id: "REC-R02",
+        dimensao: "Recursos",
+        nivel: "Técnico",
+        perfis: ["Professores/Autores"],
+        titulo: "Disponibilizar audiodescrição, legendas e tradução em Libras para assegurar o acesso linguístico e sensorial pleno a recursos audiovisuais e animados",
+        origem: "Ciclos 1 a 4; HU09; MeTA (Princípios 1, 2 e 3); ABNT NBR 15290; ABNT NBR 15599; Alhosban et al. (2024); Ayuso-del Puerto e Gutiérrez-Esteban (2022); Chimbo et al. (2021); Menezes e Pereira (2022)",
+        justificativa: "Vídeos e animações concentram informações visuais e sonoras simultâneas que excluem pessoas cegas, com baixa visão ou surdas quando não contam com audiodescrição, legendas sincronizadas e janela de Libras.",
+        checklist: [
+          "Fornece audiodescrição clara e sincronizada para vídeos, animações e recursos audiovisuais relevantes.",
+          "Apresenta legendas sincronizadas, legíveis e fidedignas ao conteúdo falado e sonoro, em conformidade com a norma ABNT NBR 15290.",
+          "Disponibiliza janela de Libras com enquadramento nítido, contraste adequado e linguagem condizente com a faixa etária do público-alvo, em conformidade com a norma ABNT NBR 15599."
+        ]
+      },
+      {
+        id: "REC-R03",
+        dimensao: "Recursos",
+        nivel: "Técnico",
+        perfis: ["Professores/Autores"],
+        titulo: "Disponibilizar feedbacks redundantes e diferenciação visual e tátil para evitar barreiras perceptuais em recursos interativos, jogos educacionais e atividades práticas",
+        origem: "Ciclo 3; MeTA (Princípios 1 e 4); Ayuso-del Puerto e Gutiérrez-Esteban (2022); Menezes e Pereira (2022)",
+        justificativa: "Recursos interativos, simuladores e jogos que comunicam alertas, acertos ou erros por meio de um único canal sensorial (como apenas cor ou som) excluem pessoas com deficiência visual ou auditiva e usuários que imprimem materiais em preto e branco.",
+        checklist: [
+          "Combina sinais visuais, sonoros e táteis para indicar acertos, erros, alertas e mudanças de estado na interação.",
+          "Diferencia elementos visuais ou táteis por meio de formas, ícones, padrões, direções, texturas e relevos, sem depender exclusivamente de cor ou som."
+        ]
+      },
+      {
+        id: "REC-R04",
+        dimensao: "Recursos",
+        nivel: "Técnico",
+        perfis: ["Professores/Autores"],
+        titulo: "Otimizar o tamanho dos arquivos e prever alternativas de baixo consumo ou desplugadas para viabilizar o acesso em dispositivos modestos, redes instáveis ou contextos sem conectividade",
+        origem: "Ciclos 2, 3 e 4; HU01, HU02, HU03; Rodrigues et al. (2019); SBC (2025)",
+        justificativa: "Arquivos excessivamente pesados ou dependentes de processamento em tempo real impõem barreiras socioeconômicas e territoriais em escolas rurais, ribeirinhas ou periféricas com pouca memória, pacotes de dados limitados ou sem internet.",
+        checklist: [
+          "Comprime imagens, áudios e vídeos do recurso para reduzir o consumo de banda e armazenamento sem comprometer a nitidez ou a legibilidade.",
+          "Disponibiliza versão otimizada para impressão em preto e branco e orientações para aplicação desplugada em sala de aula quando o acesso digital for inviável."
+        ]
+      },
+      {
+        id: "REC-R05",
+        dimensao: "Recursos",
+        nivel: "Formal",
+        perfis: ["Professores/Autores"],
+        titulo: "Disponibilizar o recurso em formatos abertos e editáveis para possibilitar que outros usuários baixem, modifiquem e contextualizem os recursos de acordo com as suas realidades",
+        origem: "Ciclos 1 a 4; MeTA (Princípio 2); Johnson e Abumeeiz (2023); Menezes e Pereira (2022)",
+        justificativa: "A publicação apenas em formatos fechados ou bloqueados cria barreiras técnicas que impedem a modificação efetiva e a adaptação pedagógica do recurso à realidade de cada turma.",
+        checklist: [
+          "Disponibiliza o recurso em formatos abertos e editáveis (como ODT, HTML, EPUB ou SVG) que possibilitam alterações sem depender de ferramentas proprietárias.",
+          "Informa de maneira explícita uma licença aberta de uso que autorize a adaptação, o reuso e o compartilhamento das versões modificadas.",
+          "Acompanha o arquivo editável de orientações de acessibilidade para auxiliar outros usuários a preservarem os requisitos inclusivos durante as adaptações."
+        ]
+      },
+      {
+        id: "REC-R06",
+        dimensao: "Recursos",
+        nivel: "Formal",
+        perfis: ["Professores/Autores"],
+        titulo: "Oferecer itinerários flexíveis, níveis de dificuldade e autoavaliação para acomodar diferentes ritmos, estilos e perfis de aprendizagem na estrutura pedagógica do recurso",
+        origem: "Ciclo 3; HU12; MeTA (Princípios 1, 2 e 3); Baldiris et al. (2016); Dobreva e Dobrev (2022); Arranz-Barcenilla et al. (2024); Ayuso-del Puerto e Gutiérrez-Esteban (2022); Rodrigues et al. (2019); Menezes e Pereira (2022)",
+        justificativa: "Recursos estruturados em sequências rígidas, com um único nível de complexidade e sem possibilidades de retorno, geram desmotivação e sobrecarga cognitiva em pessoas com diferentes conhecimentos prévios ou ritmos de aprendizagem.",
+        checklist: [
+          "Possibilita escolher níveis de dificuldade e navegar por percursos não lineares de acordo com o ritmo e os objetivos do usuário.",
+          "Possibilita o livre retorno a seções ou etapas anteriores do recurso para consulta e revisão.",
+          "Oferece formatos variados de exercícios, indicadores visuais ou textuais de progresso e atividades de autoavaliação."
+        ]
+      },
+      {
+        id: "REC-R07",
+        dimensao: "Recursos",
+        nivel: "Formal",
+        perfis: ["Professores/Autores"],
+        titulo: "Estruturar o conteúdo em blocos modulares com hierarquia clara para facilitar a leitura rápida, a navegação e o reuso parcial do recurso educacional",
+        origem: "Ciclo 3; MeTA (Princípios 3 e 4); Alhosban et al. (2024); Ayuso-del Puerto e Gutiérrez-Esteban (2022); Rodrigues et al. (2019); Menezes e Pereira (2022)",
+        justificativa: "Blocos contínuos de texto extenso sem divisões semânticas dificultam a localização de informações, prejudicam pessoas com dislexia, TDAH ou baixa visão e impedem usuários de leitores de tela de navegar pelos cabeçalhos.",
+        checklist: [
+          "Organiza o recurso em blocos curtos com títulos descritivos e níveis semânticos de cabeçalho.",
+          "Destaca informações e conceitos essenciais de forma consistente para orientar a leitura rápida.",
+          "Utiliza alinhamento à esquerda nos blocos textuais, evitando texto justificado."
+        ]
+      },
+      {
+        id: "REC-R08",
+        dimensao: "Recursos",
+        nivel: "Formal",
+        perfis: ["Professores/Autores"],
+        titulo: "Adequar a linguagem ao letramento e incluir glossários para superar barreiras linguísticas e cognitivas na compreensão de conceitos técnicos ou abstratos",
+        origem: "Ciclo 3; MeTA (Princípios 3 e 4); Li et al. (2023); Ayuso-del Puerto e Gutiérrez-Esteban (2022); Chimbo et al. (2021); Rodrigues et al. (2019); Menezes e Pereira (2022)",
+        justificativa: "Recursos educacionais digitais frequentemente empregam vocabulário excessivamente técnico, siglas não explicadas ou construções frasais complexas que geram barreiras de compreensão para estudantes em processo de alfabetização, pessoas com deficiência intelectual ou transtornos de aprendizagem e pessoas surdas que têm a Libras como primeira língua.",
+        checklist: [
+          "Utiliza linguagem clara e direta, compatível com a faixa etária e o nível de letramento do público-alvo.",
+          "Ativa conhecimentos prévios e concretiza conceitos com o uso de exemplos, analogias, mapas conceituais e recursos icônicos intuitivos.",
+          "Inclui glossários em texto simples, áudio com pronúncia e sinalização em Libras para siglas, termos técnicos e sinais específicos."
+        ]
+      },
+      {
+        id: "REC-R09",
+        dimensao: "Recursos",
+        nivel: "Formal",
+        perfis: ["Professores/Autores"],
+        titulo: "Incorporar suporte multilíngue e alternativas entre modalidades linguísticas para atender à diversidade linguística e cultural dos estudantes",
+        origem: "Ciclo 3; MeTA (Princípios 1 e 2); Ayuso-del Puerto e Gutiérrez-Esteban (2022); Rodrigues et al. (2019); Menezes e Pereira (2022)",
+        justificativa: "O Brasil abriga ampla diversidade linguística (comunidades indígenas, regiões de fronteira, migrantes e pessoas surdas usuárias de Libras). Disponibilizar o recurso em um único idioma ou restrito à modalidade oral impõe barreiras comunicacionais.",
+        checklist: [
+          "Possibilita selecionar ou alternar entre diferentes idiomas disponíveis no recurso (como português, Libras, línguas indígenas ou línguas estrangeiras).",
+          "Disponibiliza versão em português escrito como alternativa aos conteúdos apresentados na modalidade oral e sinaliza claramente os formatos linguísticos oferecidos."
+        ]
+      },
+      {
+        id: "REC-R10",
+        dimensao: "Recursos",
+        nivel: "Informal",
+        perfis: ["Professores/Autores"],
+        titulo: "Valorizar saberes locais e diversidade sociocultural para fomentar a criação e a adaptação de REDIs situados nas realidades territoriais, culturais e linguísticas das comunidades escolares",
+        origem: "Ciclos 3 e 4; HU15; Aguayo et al. (2023)",
+        justificativa: "Recursos concebidos exclusivamente a partir de referências urbanas e hegemônicas tendem a invisibilizar identidades e conhecimentos tradicionais de comunidades indígenas, quilombolas, ribeirinhas, rurais ou periféricas.",
+        checklist: [
+          "Incorpora elementos do patrimônio natural e cultural, símbolos, saberes tácitos e linguagens próprias de comunidades locais, como populações ribeirinhas, indígenas, quilombolas e rurais.",
+          "Possibilita e incentiva o registro de versões derivadas e contextualizadas a partir das realidades territoriais e culturais de diferentes comunidades escolares."
+        ]
+      },
+      {
+        id: "REC-R11",
+        dimensao: "Recursos",
+        nivel: "Informal",
+        perfis: ["Professores/Autores"],
+        titulo: "Disponibilizar orientações pedagógicas de uso inclusivo e sugestões de adaptação contextual do recurso",
+        origem: "Ciclos 3 e 4; HU12, HU15; Aguayo et al. (2023); Rodrigues et al. (2019)",
+        justificativa: "Mesmo quando um recurso possui formato aberto e conformidade técnica de acessibilidade, docentes sem formação especializada podem enfrentar dificuldades para planejar estratégias de mediação pedagógica em turmas heterogêneas.",
+        checklist: [
+          "Apresenta orientações com objetivos de aprendizagem, faixa etária sugerida, conhecimentos prévios e estratégias de mediação para turmas diversas.",
+          "Sugere possibilidades de adaptação didática e contextualização sociocultural para diferentes realidades escolares."
+        ]
+      },
+      {
+        id: "REC-I01",
+        dimensao: "Partes Interessadas",
+        nivel: "Técnico",
+        perfis: ["Equipe Técnica", "Gestores"],
+        titulo: "Capacitar continuamente a equipe técnica em design inclusivo para desenvolver competências em inclusão entre todos os profissionais envolvidos no projeto",
+        origem: "Ciclos 3 e 4; Johnson e Abumeeiz (2023)",
+        justificativa: "Quando a acessibilidade é tratada apenas como etapa pontual ao final do desenvolvimento, falhas estruturais tornam-se recorrentes e onerosas de corrigir. Programas permanentes de capacitação fortalecem a cultura organizacional de inclusão.",
+        checklist: [
+          "Incorpora fundamentos de acessibilidade digital, uso de tecnologias assistivas e princípios de design inclusivo nos planos de formação da equipe.",
+          "Envolve de maneira integrada desenvolvedores, designers, analistas de qualidade e equipes responsáveis pela plataforma."
+        ]
+      },
+      {
+        id: "REC-I02",
+        dimensao: "Partes Interessadas",
+        nivel: "Técnico",
+        perfis: ["Equipe Técnica", "Gestores"],
+        titulo: "Institucionalizar protocolos contínuos de qualidade e homologação para tratar a acessibilidade e a qualidade como requisitos estruturantes desde a concepção, evitando ajustes tardios",
+        origem: "Ciclos 3 e 4; Johnson e Abumeeiz (2023)",
+        justificativa: "Verificar acessibilidade apenas em produção exige retrabalho complexo. Instituir testes periódicos de homologação e critérios de aceitação inclusivos desde o planejamento preserva a qualidade do sistema.",
+        checklist: [
+          "Mantém ambiente dedicado de homologação e executa protocolos enxutos de teste de usabilidade e acessibilidade antes de cada atualização em produção.",
+          "Incorpora critérios de acessibilidade na definição das tarefas e prioriza a correção de barreiras inclusivas no fluxo de desenvolvimento."
+        ]
+      },
+      {
+        id: "REC-I03",
+        dimensao: "Partes Interessadas",
+        nivel: "Formal",
+        perfis: ["Gestores", "Professores/Autores"],
+        titulo: "Institucionalizar parcerias entre IES e escolas da Educação Básica para aproximar a produção acadêmica das demandas cotidianas das redes públicas de ensino",
+        origem: "Ciclos 3 e 4; MSL; Quadro de Avaliação",
+        justificativa: "O distanciamento entre a pesquisa acadêmica e o cotidiano escolar resulta em soluções que não dialogam com as condições reais das escolas públicas. Vínculos permanentes promovem troca recíproca de saberes e apoio formativo contínuo.",
+        checklist: [
+          "Estabelece programas contínuos de extensão universitária, estágios supervisionados e formação continuada em colaboração entre Instituições de Ensino Superior e escolas públicas.",
+          "Fomenta projetos de pesquisa participativa e colaborativa voltados a apoiar docentes e estudantes na seleção, criação, adaptação e avaliação de REDIs."
+        ]
+      },
+      {
+        id: "REC-I04",
+        dimensao: "Partes Interessadas",
+        nivel: "Informal",
+        perfis: ["Equipe Técnica", "Professores/Autores", "Gestores"],
+        titulo: "Conduzir pesquisas socioculturais e co-design com comunidades escolares para promover o protagonismo de docentes, estudantes e representantes locais nas decisões de projeto",
+        origem: "Ciclos 3 e 4; HU15; Aguayo et al. (2023); Alhosban et al. (2024)",
+        justificativa: "Projetos concebidos sem a participação direta das comunidades escolares costumam reproduzir visões externas e ignorar especificidades culturais, linguísticas e de acessibilidade dos territórios.",
+        checklist: [
+          "Realiza estudos socioculturais para compreender o contexto, os valores e as demandas reais das partes interessadas antes de definir os desafios de design.",
+          "Conduz ciclos iterativos de co-design com protótipos recursivos liderados ou co-liderados por representantes das partes interessadas."
+        ]
+      },
+      {
+        id: "REC-I05",
+        dimensao: "Partes Interessadas",
+        nivel: "Informal",
+        perfis: ["Equipe Técnica", "Professores/Autores", "Gestores"],
+        titulo: "Realizar validações em equipe e fortalecer o awareness para avaliar soluções em cenários reais de uso e alinhar a compreensão contextual entre todos os envolvidos no projeto",
+        origem: "Ciclos 2, 3 e 4; Aguayo et al. (2023)",
+        justificativa: "Quando desenvolvedores, gestores e educadores atuam de forma isolada, cada grupo interpreta os requisitos de acessibilidade sob uma perspectiva fragmentada, gerando desalinhamento.",
+        checklist: [
+          "Avalia protótipos, funcionalidades e recursos em condições reais de uso até atingir consenso e aceitação entre as partes interessadas.",
+          "Promove sessões conjuntas de avaliação e reflexão entre equipes técnicas, gestores e educadores para fortalecer a percepção contextual compartilhada (awareness)."
+        ]
+      },
+      {
+        id: "REC-I06",
+        dimensao: "Partes Interessadas",
+        nivel: "Informal",
+        perfis: ["Equipe Técnica", "Professores/Autores", "Gestores"],
+        titulo: "Realizar avaliações com usuários finais em diferentes contextos de uso para verificar a efetividade inclusiva da plataforma e dos recursos ao longo de sua evolução",
+        origem: "Ciclos 3 e 4; Johnson e Abumeeiz (2023); Rodrigues et al. (2019)",
+        justificativa: "Avaliações conduzidas exclusivamente por especialistas deixam de captar barreiras reais vivenciadas por estudantes e educadores com diferentes perfis sensoriais, cognitivos, motores e socioeconômicos.",
+        checklist: [
+          "Realiza avaliações periódicas com a participação direta de estudantes e educadores de diferentes perfis e contextos escolares a cada ciclo relevante de atualização.",
+          "Incorpora os resultados e relatos coletados nas avaliações com usuários como insumos prioritários para o refinamento contínuo dos recursos e funcionalidades da plataforma."
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // PERSISTÊNCIA SEGURA E ESTADO
+    // =========================================================================
+    const CHECKLIST_KEY = "mecred_redis_checklist_v2";
+    const PREFS_KEY = "mecred_redis_prefs_v2";
+
+    function safeStorageGet(key, fallback) {
+      try {
+        const val = localStorage.getItem(key);
+        return val ? JSON.parse(val) : fallback;
+      } catch (e) {
+        return fallback;
+      }
+    }
+
+    function safeStorageSet(key, value) {
+      try {
+        localStorage.setItem(key, JSON.stringify(value));
+      } catch (e) {}
+    }
+
+    function safeStorageRemove(key) {
+      try {
+        localStorage.removeItem(key);
+      } catch (e) {}
+    }
+
+    let checkedItems = safeStorageGet(CHECKLIST_KEY, {});
+    let userPrefs = Object.assign({
+      theme: "light",
+      fontSize: 16,
+      wideSpacing: false,
+      shortcutsEnabled: true,
+      dimensao: "Todas",
+      nivel: "Todos",
+      perfil: "Todos",
+      status: "Todos"
+    }, safeStorageGet(PREFS_KEY, {}));
+
+    let expandedCards = new Set();
+    let isMatrixView = false;
+    let toastTimeout = null;
+    let citationFormat = "abnt";
+
+    const totalChecklistItems = RECOMMENDATIONS.reduce((acc, r) => acc + r.checklist.length, 0);
+
+    function savePrefs() {
+      safeStorageSet(PREFS_KEY, userPrefs);
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      toast.textContent = msg;
+      toast.classList.remove("opacity-0");
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.add("opacity-0");
+      }, 2400);
+    }
+
+    function copyTextToClipboard(text, successMsg) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast(successMsg)).catch(() => fallbackCopy(text, successMsg));
+      } else {
+        fallbackCopy(text, successMsg);
+      }
+    }
+
+    function fallbackCopy(text, successMsg) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand("copy");
+        showToast(successMsg);
+      } catch (e) {
+        showToast("Não foi possível copiar automaticamente");
+      }
+      document.body.removeChild(ta);
+    }
+
+    // =========================================================================
+    // DEEP LINKING (URL HASH COMPARTILHÁVEL)
+    // =========================================================================
+    function syncStateToUrl(focusCardId = null) {
+      try {
+        const params = new URLSearchParams();
+        const q = document.getElementById("search-input").value.trim();
+        if (q) params.set("q", q);
+        if (userPrefs.dimensao !== "Todas") params.set("dim", userPrefs.dimensao);
+        if (userPrefs.perfil !== "Todos") params.set("perfil", userPrefs.perfil);
+        if (userPrefs.nivel !== "Todos") params.set("nivel", userPrefs.nivel);
+        if (userPrefs.status !== "Todos") params.set("status", userPrefs.status);
+        if (isMatrixView) params.set("view", "matrix");
+        if (focusCardId) params.set("rec", focusCardId);
+        const hashStr = params.toString() ? "#" + params.toString() : "";
+        if (window.location.hash !== hashStr) {
+          history.replaceState(null, "", hashStr || window.location.pathname + window.location.search);
+        }
+      } catch (e) {}
+    }
+
+    function applyStateFromUrl() {
+      const rawHash = window.location.hash.replace(/^#/, "");
+      if (!rawHash) return null;
+      // Suporta tanto #REC-P19 quanto #rec=REC-P19&dim=Plataforma
+      if (/^REC-[PRI]\d+$/i.test(rawHash)) {
+        return rawHash.toUpperCase();
+      }
+      const params = new URLSearchParams(rawHash);
+      if (params.has("q")) document.getElementById("search-input").value = params.get("q");
+      if (params.has("dim")) document.getElementById("filter-dimensao").value = params.get("dim");
+      if (params.has("perfil")) document.getElementById("filter-perfil").value = params.get("perfil");
+      if (params.has("nivel")) document.getElementById("filter-nivel").value = params.get("nivel");
+      if (params.has("status")) document.getElementById("filter-status").value = params.get("status");
+      if (params.get("view") === "matrix") {
+        isMatrixView = true;
+        document.getElementById("btn-toggle-view").setAttribute("aria-pressed", "true");
+        document.getElementById("view-mode-label").textContent = "Lista";
+      }
+      const recParam = params.get("rec");
+      return recParam ? recParam.toUpperCase() : null;
+    }
+
+    function copyRecLink(id) {
+      const base = window.location.href.split("#")[0];
+      const url = `${base}#rec=${id}`;
+      copyTextToClipboard(url, `Link de ${id} copiado`);
+    }
+
+    // =========================================================================
+    // CONTROLES DE POPOVERS E GAVETAS
+    // =========================================================================
+    function toggleA11yMenu(forceState) {
+      const popover = document.getElementById("popover-a11y");
+      const btn = document.getElementById("btn-a11y-menu");
+      if (!popover || !btn) return;
+      const shouldOpen = typeof forceState === "boolean" ? forceState : popover.classList.contains("hidden");
+      if (shouldOpen) toggleExportMenu(false);
+      popover.classList.toggle("hidden", !shouldOpen);
+      btn.setAttribute("aria-expanded", shouldOpen ? "true" : "false");
+    }
+
+    function toggleExportMenu(forceState) {
+      const popover = document.getElementById("popover-export");
+      const btn = document.getElementById("btn-export-menu");
+      if (!popover || !btn) return;
+      const shouldOpen = typeof forceState === "boolean" ? forceState : popover.classList.contains("hidden");
+      if (shouldOpen) toggleA11yMenu(false);
+      popover.classList.toggle("hidden", !shouldOpen);
+      btn.setAttribute("aria-expanded", shouldOpen ? "true" : "false");
+    }
+
+    function closeAllPopovers() {
+      toggleExportMenu(false);
+      toggleA11yMenu(false);
+    }
+
+    document.addEventListener("click", (e) => {
+      const expWrapper = document.getElementById("export-wrapper");
+      const a11yWrapper = document.getElementById("a11y-wrapper");
+      if (expWrapper && !expWrapper.contains(e.target)) toggleExportMenu(false);
+      if (a11yWrapper && !a11yWrapper.contains(e.target)) toggleA11yMenu(false);
+    });
+
+    function toggleGuide() {
+      const guide = document.getElementById("conceptual-guide");
+      const btn = document.getElementById("btn-toggle-guide");
+      const isHidden = guide.classList.contains("hidden");
+      guide.classList.toggle("hidden", !isHidden);
+      btn.setAttribute("aria-expanded", isHidden ? "true" : "false");
+    }
+
+    function toggleFilterDrawer() {
+      const drawer = document.getElementById("filter-drawer");
+      const btn = document.getElementById("btn-toggle-filters");
+      const isHidden = drawer.classList.contains("hidden");
+      drawer.classList.toggle("hidden", !isHidden);
+      btn.setAttribute("aria-expanded", isHidden ? "true" : "false");
+    }
+
+    // =========================================================================
+    // ACESSIBILIDADE VISUAL E ATALHOS
+    // =========================================================================
+    function setTheme(theme, silent = false) {
+      userPrefs.theme = theme;
+      savePrefs();
+      document.documentElement.setAttribute("data-theme", theme);
+      ["light", "dark", "contrast"].forEach(t => {
+        const btn = document.getElementById(`btn-theme-${t}`);
+        if (btn) btn.setAttribute("aria-pressed", t === theme ? "true" : "false");
+      });
+      const pill = document.getElementById("a11y-theme-pill");
+      const label = theme === "light" ? "Claro" : theme === "dark" ? "Escuro" : "Contraste";
+      if (pill) pill.textContent = label;
+      if (!silent) showToast(`Tema alterado para ${theme === 'contrast' ? 'Alto Contraste' : label}`);
+    }
+
+    function changeFontSize(delta) {
+      userPrefs.fontSize = Math.min(22, Math.max(13, userPrefs.fontSize + delta));
+      savePrefs();
+      document.documentElement.style.setProperty("--base-font-size", `${userPrefs.fontSize}px`);
+      const readout = document.getElementById("font-size-readout");
+      if (readout) readout.textContent = `${userPrefs.fontSize}px`;
+      showToast(`Tamanho do texto: ${userPrefs.fontSize}px`);
+    }
+
+    function resetFontSize() {
+      userPrefs.fontSize = 16;
+      savePrefs();
+      document.documentElement.style.setProperty("--base-font-size", "16px");
+      const readout = document.getElementById("font-size-readout");
+      if (readout) readout.textContent = "16px";
+      showToast("Tamanho do texto restaurado (16px)");
+    }
+
+    function toggleLineSpacing(silent = false) {
+      if (!silent) userPrefs.wideSpacing = !userPrefs.wideSpacing;
+      savePrefs();
+      document.documentElement.style.setProperty("--line-height-factor", userPrefs.wideSpacing ? "1.95" : "1.6");
+      document.documentElement.setAttribute("data-wide-spacing", userPrefs.wideSpacing ? "true" : "false");
+      const btn = document.getElementById("btn-spacing");
+      btn.setAttribute("aria-pressed", userPrefs.wideSpacing ? "true" : "false");
+      btn.textContent = userPrefs.wideSpacing ? "Ativado" : "Desativado";
+      if (!silent) showToast(userPrefs.wideSpacing ? "Espaçamento ampliado ativado" : "Espaçamento padrão");
+    }
+
+    const IS_MAC = /Mac|iPhone|iPad|iPod/i.test(navigator.platform || navigator.userAgent || "");
+    const MOD_KEY_LABEL = IS_MAC ? "⌥" : "Alt";
+
+    function goToSection(num) {
+      if (num === "1") {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        const el = document.getElementById("conteudo-principal");
+        if (el) el.focus({ preventScroll: true });
+      } else if (num === "2") {
+        const panel = document.getElementById("painel-filtros");
+        const input = document.getElementById("search-input");
+        if (panel) panel.scrollIntoView({ behavior: "smooth", block: "start" });
+        if (input) input.focus({ preventScroll: true });
+      } else if (num === "3") {
+        const res = document.getElementById("area-resultados");
+        if (res) {
+          res.scrollIntoView({ behavior: "smooth", block: "start" });
+          res.focus({ preventScroll: true });
+        }
+      }
+    }
+
+    function applyShortcutLabels() {
+      document.querySelectorAll("[data-kbd-num]").forEach(el => {
+        el.textContent = `${MOD_KEY_LABEL}+${el.dataset.kbdNum}`;
+      });
+      document.querySelectorAll("[data-shortcut-num]").forEach(el => {
+        const n = el.dataset.shortcutNum;
+        const base = n === "1" ? "Ir para o conteúdo principal" : n === "2" ? "Ir para busca e filtros" : "Ir para as recomendações";
+        el.title = `${base} (${MOD_KEY_LABEL}+${n})`;
+      });
+      const lbl = document.getElementById("shortcuts-label");
+      if (lbl) lbl.textContent = `Atalhos (${MOD_KEY_LABEL} + 1/2/3)`;
+    }
+
+    function toggleShortcuts(silent = false) {
+      if (!silent) userPrefs.shortcutsEnabled = !userPrefs.shortcutsEnabled;
+      savePrefs();
+      const btn = document.getElementById("btn-shortcuts");
+      if (btn) {
+        btn.setAttribute("aria-pressed", userPrefs.shortcutsEnabled ? "true" : "false");
+        btn.textContent = userPrefs.shortcutsEnabled ? "Ativos" : "Desativados";
+      }
+      if (!silent) showToast(userPrefs.shortcutsEnabled ? `Atalhos ${MOD_KEY_LABEL}+1/2/3 ativados` : "Atalhos desativados");
+    }
+
+    // =========================================================================
+    // ESTILOS SEMÂNTICOS
+    // =========================================================================
+    function getDimensionStyle(dim) {
+      if (dim === "Plataforma") {
+        return {
+          badge: "badge-plat",
+          borderLeft: "border-left-plat",
+          icon: `<svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>`
+        };
+      }
+      if (dim === "Recursos") {
+        return {
+          badge: "badge-rec",
+          borderLeft: "border-left-rec",
+          icon: `<svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>`
+        };
+      }
+      return {
+        badge: "badge-part",
+        borderLeft: "border-left-part",
+        icon: `<svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>`
+      };
+    }
+
+    // =========================================================================
+    // FILTRAGEM E PÍLULAS RÁPIDAS
+    // =========================================================================
+    function setQuickDim(val) {
+      document.getElementById("filter-dimensao").value = val;
+      applyFilters(true);
+    }
+
+    function setQuickPerfil(val) {
+      document.getElementById("filter-perfil").value = val;
+      applyFilters(true);
+    }
+
+    function syncQuickPills() {
+      document.querySelectorAll("[data-quick-dim]").forEach(btn => {
+        btn.setAttribute("aria-pressed", btn.dataset.quickDim === userPrefs.dimensao ? "true" : "false");
+      });
+      document.querySelectorAll("[data-quick-perfil]").forEach(btn => {
+        btn.setAttribute("aria-pressed", btn.dataset.quickPerfil === userPrefs.perfil ? "true" : "false");
+      });
+    }
+
+    function getRecommendationStatus(rec) {
+      const done = rec.checklist.filter((_, idx) => checkedItems[`${rec.id}-${idx}`]).length;
+      if (done === rec.checklist.length) return "Concluido";
+      if (done > 0) return "Em andamento";
+      return "Pendente";
+    }
+
+    function getFilteredRecommendations() {
+      const query = document.getElementById("search-input").value.trim().toLowerCase();
+      const perfil = document.getElementById("filter-perfil").value;
+      const dim = document.getElementById("filter-dimensao").value;
+      const nivel = document.getElementById("filter-nivel").value;
+      const statusFilter = document.getElementById("filter-status").value;
+
+      userPrefs.perfil = perfil;
+      userPrefs.dimensao = dim;
+      userPrefs.nivel = nivel;
+      userPrefs.status = statusFilter;
+      savePrefs();
+
+      document.getElementById("btn-clear-search").classList.toggle("hidden", query.length === 0);
+
+      return RECOMMENDATIONS.filter(rec => {
+        if (dim !== "Todas" && rec.dimensao !== dim) return false;
+        if (nivel !== "Todos" && rec.nivel !== nivel) return false;
+        if (perfil !== "Todos" && !rec.perfis.includes(perfil)) return false;
+        if (statusFilter !== "Todos" && getRecommendationStatus(rec) !== statusFilter) return false;
+
+        if (query) {
+          const haystack = [
+            rec.id, rec.titulo, rec.justificativa, rec.origem,
+            rec.dimensao, rec.nivel, ...rec.perfis, ...rec.checklist
+          ].join(" ").toLowerCase();
+          return haystack.includes(query);
+        }
+        return true;
+      });
+    }
+
+    function applyFilters(notify = false) {
+      const filtered = getFilteredRecommendations();
+      syncQuickPills();
+      updateStats(filtered.length);
+      renderActiveChips();
+      syncStateToUrl();
+
+      if (notify) {
+        showToast(`${filtered.length} recomendaç${filtered.length === 1 ? 'ão encontrada' : 'ões encontradas'}`);
+      }
+
+      const cardsContainer = document.getElementById("cards-container");
+      const matrixContainer = document.getElementById("matrix-container");
+      const emptyState = document.getElementById("empty-state");
+
+      if (filtered.length === 0) {
+        cardsContainer.innerHTML = "";
+        emptyState.classList.remove("hidden");
+        matrixContainer.classList.add("hidden");
+        return;
+      }
+
+      emptyState.classList.add("hidden");
+      if (isMatrixView) {
+        cardsContainer.classList.add("hidden");
+        matrixContainer.classList.remove("hidden");
+        renderMatrix(filtered);
+      } else {
+        matrixContainer.classList.add("hidden");
+        cardsContainer.classList.remove("hidden");
+        renderCards(filtered);
+      }
+    }
+
+    function renderActiveChips() {
+      const chips = [];
+      let count = 0;
+
+      if (userPrefs.perfil !== "Todos") {
+        count++;
+        chips.push({ label: `Perfil: ${userPrefs.perfil}`, clear: () => { document.getElementById("filter-perfil").value = "Todos"; applyFilters(true); } });
+      }
+      if (userPrefs.dimensao !== "Todas") {
+        count++;
+        chips.push({ label: `Dimensão: ${userPrefs.dimensao}`, clear: () => { document.getElementById("filter-dimensao").value = "Todas"; applyFilters(true); } });
+      }
+      if (userPrefs.nivel !== "Todos") {
+        count++;
+        chips.push({ label: `Nível: ${userPrefs.nivel}`, clear: () => { document.getElementById("filter-nivel").value = "Todos"; applyFilters(true); } });
+      }
+      if (userPrefs.status !== "Todos") {
+        count++;
+        chips.push({ label: `Status: ${userPrefs.status}`, clear: () => { document.getElementById("filter-status").value = "Todos"; applyFilters(true); } });
+      }
+
+      const badge = document.getElementById("active-filters-badge");
+      badge.textContent = count;
+      badge.classList.toggle("hidden", count === 0);
+
+      const container = document.getElementById("active-chips");
+      container.innerHTML = chips.map((c, i) => `
+        <button type="button" onclick="clearChip(${i})" class="px-2.5 py-0.5 rounded-full surface-card text-xs font-medium inline-flex items-center gap-1.5 hover:opacity-75 cursor-pointer">
+          <span>${c.label}</span>
+          <span aria-hidden="true" class="font-bold">×</span>
+        </button>
+      `).join("");
+      window._chipHandlers = chips.map(c => c.clear);
+    }
+
+    function clearChip(index) {
+      if (window._chipHandlers && window._chipHandlers[index]) {
+        window._chipHandlers[index]();
+      }
+    }
+
+    function renderCards(list) {
+      const container = document.getElementById("cards-container");
+      container.innerHTML = list.map(rec => {
+        const style = getDimensionStyle(rec.dimensao);
+        const isExpanded = expandedCards.has(rec.id);
+        const checkedCount = rec.checklist.filter((_, idx) => checkedItems[`${rec.id}-${idx}`]).length;
+        const allDone = checkedCount === rec.checklist.length;
+
+        return `
+          <article id="card-${rec.id}" tabindex="-1" class="rec-card surface-card ${style.borderLeft} rounded-xl p-4 sm:p-5 transition-all">
+            <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3 sm:gap-4">
+              <div class="space-y-2 flex-1">
+                <div class="flex flex-wrap items-center gap-2 text-xs">
+                  <span class="font-mono font-bold px-2 py-0.5 rounded surface-subtle">${rec.id}</span>
+                  <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded ${style.badge} font-semibold">
+                    ${style.icon}
+                    ${rec.dimensao}
+                  </span>
+                  <span class="text-mut font-medium">
+                    Nível ${rec.nivel} · ${rec.perfis.join(", ")}
+                  </span>
+                </div>
+
+                <h2 class="text-base sm:text-[17px] font-semibold leading-snug">
+                  ${rec.titulo}
+                </h2>
+              </div>
+
+              <div class="no-print flex sm:flex-col items-center sm:items-end justify-between gap-2 shrink-0">
+                <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full ${allDone ? 'badge-rec' : 'surface-subtle text-mut'}">
+                  ${checkedCount}/${rec.checklist.length} itens
+                </span>
+                <button
+                  type="button"
+                  onclick="toggleCard('${rec.id}')"
+                  aria-expanded="${isExpanded}"
+                  aria-controls="details-${rec.id}"
+                  class="px-3 py-1.5 rounded-lg surface-subtle font-semibold text-xs inline-flex items-center gap-1.5 hover:opacity-80 cursor-pointer"
+                >
+                  <span>${isExpanded ? "Recolher" : "Justificativa e Checklist"}</span>
+                  <svg class="w-3.5 h-3.5 transition-transform ${isExpanded ? 'rotate-180' : ''}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+                </button>
+              </div>
+            </div>
+
+            <div id="details-${rec.id}" class="rec-details ${isExpanded ? '' : 'hidden'} mt-4 pt-4 border-t space-y-4" style="border-color: var(--border-color);">
+              <div class="surface-subtle rounded-lg p-3.5 space-y-1.5">
+                <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-bold uppercase tracking-wide text-mut">
+                  <span>Por que é importante seguir esta recomendação?</span>
+                  <button type="button" onclick="copyRecLink('${rec.id}')" class="no-print normal-case font-semibold underline hover:opacity-80 cursor-pointer inline-flex items-center gap-1" style="color: var(--accent);">
+                    <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+                    Copiar link (${rec.id})
+                  </button>
+                </div>
+                <p class="text-sm text-sec">
+                  ${rec.justificativa}
+                </p>
+                <div class="text-xs text-mut">
+                  Origem: ${rec.origem}
+                </div>
+              </div>
+
+              <div>
+                <h3 class="text-xs font-bold uppercase tracking-wide text-mut mb-2">
+                  Checklist de verificação
+                </h3>
+                <ul class="space-y-2">
+                  ${rec.checklist.map((item, idx) => {
+                    const key = `${rec.id}-${idx}`;
+                    const isChecked = !!checkedItems[key];
+                    return `
+                      <li class="flex items-start gap-2.5 p-2.5 rounded-lg surface-subtle">
+                        <input
+                          type="checkbox"
+                          id="chk-${key}"
+                          ${isChecked ? "checked" : ""}
+                          onchange="toggleChecklistItem('${key}')"
+                          class="mt-1 w-4 h-4 rounded cursor-pointer shrink-0"
+                        />
+                        <label for="chk-${key}" class="text-sm cursor-pointer flex-1 ${isChecked ? 'line-through opacity-70' : ''}">
+                          ${item}
+                        </label>
+                      </li>
+                    `;
+                  }).join("")}
+                </ul>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function renderMatrix(filteredList) {
+      const filteredIds = new Set(filteredList.map(r => r.id));
+      const levels = [
+        { name: "Técnico", desc: "Artefatos e Infraestrutura" },
+        { name: "Formal", desc: "Regras e Governança" },
+        { name: "Informal", desc: "Cultura e Práticas" }
+      ];
+      const dims = ["Plataforma", "Recursos", "Partes Interessadas"];
+
+      const tbody = document.getElementById("matrix-tbody");
+      tbody.innerHTML = levels.map(lvl => {
+        const cells = dims.map(dim => {
+          const items = RECOMMENDATIONS.filter(r => r.nivel === lvl.name && r.dimensao === dim);
+          const badges = items.map(r => {
+            const active = filteredIds.has(r.id);
+            const style = getDimensionStyle(dim);
+            const done = r.checklist.filter((_, idx) => checkedItems[`${r.id}-${idx}`]).length;
+            const total = r.checklist.length;
+            return `
+              <button
+                type="button"
+                onclick="jumpToCard('${r.id}')"
+                title="${r.id}: ${r.titulo}"
+                class="m-1 px-2.5 py-1.5 rounded-lg text-xs font-mono font-bold inline-flex flex-col items-start text-left cursor-pointer transition-opacity ${active ? style.badge : 'surface-subtle opacity-30'}"
+              >
+                <span class="w-full flex items-center justify-between gap-2">
+                  <span>${r.id}</span>
+                  <span class="font-sans font-semibold text-[10px] opacity-80">${done}/${total}</span>
+                </span>
+                <span class="font-sans font-normal text-[11px] line-clamp-1 max-w-[175px]">${r.titulo}</span>
+              </button>
+            `;
+          }).join("");
+
+          return `<td class="p-2.5 border align-top" style="border-color: var(--border-strong);">${badges}</td>`;
+        }).join("");
+
+        return `
+          <tr>
+            <th scope="row" class="p-3 border align-top surface-subtle" style="border-color: var(--border-strong);">
+              <div class="font-bold">${lvl.name}</div>
+              <div class="text-xs font-normal text-mut mt-0.5">${lvl.desc}</div>
+            </th>
+            ${cells}
+          </tr>
+        `;
+      }).join("");
+    }
+
+    // =========================================================================
+    // INTERAÇÕES
+    // =========================================================================
+    function toggleCard(id) {
+      if (expandedCards.has(id)) expandedCards.delete(id);
+      else expandedCards.add(id);
+      updateExpandCollapseButtons();
+      applyFilters();
+    }
+
+    function updateExpandCollapseButtons() {
+      const btnExpand = document.getElementById("btn-expand-all");
+      const btnCollapse = document.getElementById("btn-collapse-all");
+      if (!btnExpand || !btnCollapse) return;
+
+      const hasExpanded = expandedCards.size > 0;
+      btnExpand.classList.toggle("hidden", hasExpanded);
+      btnCollapse.classList.toggle("hidden", !hasExpanded);
+    }
+
+    function expandCollapseAll(expand) {
+      const filtered = getFilteredRecommendations();
+
+      if (expand && isMatrixView) {
+        isMatrixView = false;
+        document.getElementById("btn-toggle-view").setAttribute("aria-pressed", "false");
+        document.getElementById("view-mode-label").textContent = "Matriz";
+      }
+
+      if (expand) {
+        filtered.forEach(r => expandedCards.add(r.id));
+        showToast(`${filtered.length} recomendaç${filtered.length === 1 ? 'ão expandida' : 'ões expandidas'}`);
+      } else {
+        expandedCards.clear();
+        showToast("Todos os detalhes recolhidos");
+      }
+
+      updateExpandCollapseButtons();
+      applyFilters(false);
+    }
+
+    function toggleChecklistItem(key) {
+      if (checkedItems[key]) delete checkedItems[key];
+      else checkedItems[key] = true;
+      safeStorageSet(CHECKLIST_KEY, checkedItems);
+      applyFilters();
+      showToast("Progresso atualizado");
+    }
+
+    function toggleViewMode() {
+      isMatrixView = !isMatrixView;
+      const btn = document.getElementById("btn-toggle-view");
+      const label = document.getElementById("view-mode-label");
+      btn.setAttribute("aria-pressed", isMatrixView ? "true" : "false");
+      label.textContent = isMatrixView ? "Lista" : "Matriz";
+      applyFilters();
+    }
+
+    function jumpToCard(id) {
+      isMatrixView = false;
+      document.getElementById("btn-toggle-view").setAttribute("aria-pressed", "false");
+      document.getElementById("view-mode-label").textContent = "Matriz";
+      expandedCards.add(id);
+      updateExpandCollapseButtons();
+      applyFilters();
+      syncStateToUrl(id);
+      requestAnimationFrame(() => {
+        setTimeout(() => {
+          const el = document.getElementById(`card-${id}`);
+          if (el) {
+            el.scrollIntoView({ behavior: "smooth", block: "start" });
+            el.focus({ preventScroll: true });
+            el.classList.remove("card-highlight");
+            void el.offsetWidth;
+            el.classList.add("card-highlight");
+          }
+        }, 40);
+      });
+    }
+
+    function clearSearch() {
+      document.getElementById("search-input").value = "";
+      applyFilters(true);
+      document.getElementById("search-input").focus();
+    }
+
+    function resetAllFilters() {
+      document.getElementById("search-input").value = "";
+      document.getElementById("filter-perfil").value = "Todos";
+      document.getElementById("filter-dimensao").value = "Todas";
+      document.getElementById("filter-nivel").value = "Todos";
+      document.getElementById("filter-status").value = "Todos";
+      applyFilters(true);
+    }
+
+    function updateStats(visibleCount) {
+      document.getElementById("results-summary").textContent =
+        visibleCount === RECOMMENDATIONS.length
+          ? `Exibindo todas as ${RECOMMENDATIONS.length} recomendações`
+          : `Exibindo ${visibleCount} de ${RECOMMENDATIONS.length} recomendações`;
+
+      const checkedCount = Object.keys(checkedItems).length;
+      const pct = Math.round((checkedCount / totalChecklistItems) * 100);
+      document.getElementById("stat-checked").textContent = `${checkedCount} / ${totalChecklistItems} (${pct}%)`;
+      document.getElementById("progress-bar-fill").style.width = `${pct}%`;
+      document.getElementById("progress-bar-container").setAttribute("aria-valuenow", pct);
+    }
+
+    function confirmResetChecklist() {
+      const backdrop = document.getElementById("modal-backdrop");
+      backdrop.classList.remove("hidden");
+      const confirmBtn = document.getElementById("modal-confirm-btn");
+      confirmBtn.onclick = () => {
+        checkedItems = {};
+        safeStorageRemove(CHECKLIST_KEY);
+        closeModal();
+        applyFilters();
+        showToast("Checklist limpo");
+      };
+      confirmBtn.focus();
+    }
+
+    function closeModal() {
+      document.getElementById("modal-backdrop").classList.add("hidden");
+    }
+
+    // Atalhos de teclado acessíveis (Alt + 1/2/3 e Escape)
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        closeModal();
+        closeAllPopovers();
+        return;
+      }
+      if (userPrefs.shortcutsEnabled && e.altKey && !e.metaKey && (!e.ctrlKey || IS_MAC)) {
+        const code = e.code || "";
+        if (code === "Digit1" || code === "Numpad1" || e.key === "1") {
+          e.preventDefault();
+          goToSection("1");
+        } else if (code === "Digit2" || code === "Numpad2" || e.key === "2") {
+          e.preventDefault();
+          goToSection("2");
+        } else if (code === "Digit3" || code === "Numpad3" || e.key === "3") {
+          e.preventDefault();
+          goToSection("3");
+        }
+      }
+    });
+
+    // =========================================================================
+    // EXPORTAÇÃO E BACKUP (CSV, PDF, JSON)
+    // =========================================================================
+    function exportCSV() {
+      closeAllPopovers();
+      const filtered = getFilteredRecommendations();
+      const rows = [
+        ["Código", "Dimensão", "Nível Semiótico", "Perfis", "Recomendação", "Itens Verificados", "Total de Itens", "Status"]
+      ];
+      filtered.forEach(rec => {
+        const done = rec.checklist.filter((_, idx) => checkedItems[`${rec.id}-${idx}`]).length;
+        const status = done === rec.checklist.length ? "Concluído" : (done > 0 ? "Em andamento" : "Pendente");
+        rows.push([
+          rec.id, rec.dimensao, rec.nivel, rec.perfis.join(" / "),
+          `"${rec.titulo.replace(/"/g, '""')}"`, done, rec.checklist.length, status
+        ]);
+      });
+      const csvContent = "\uFEFF" + rows.map(e => e.join(";")).join("\n");
+      downloadFile(csvContent, "catalogo_recomendacoes_redis_mecred.csv", "text/csv;charset=utf-8;");
+      showToast("Planilha CSV gerada para download");
+    }
+
+    function exportJSON() {
+      closeAllPopovers();
+      const payload = {
+        catalog: "Catálogo de Recomendações Sociotécnicas para REDIs",
+        exportedAt: new Date().toISOString(),
+        checkedItems
+      };
+      downloadFile(JSON.stringify(payload, null, 2), "progresso_checklist_redis.json", "application/json;charset=utf-8;");
+      showToast("Backup JSON exportado");
+    }
+
+    function handleImportJSON(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          const incoming = parsed.checkedItems || parsed;
+          if (typeof incoming !== "object" || Array.isArray(incoming)) {
+            throw new Error("Formato inválido");
+          }
+          const validKeys = new Set();
+          RECOMMENDATIONS.forEach(r => r.checklist.forEach((_, idx) => validKeys.add(`${r.id}-${idx}`)));
+          const cleaned = {};
+          let count = 0;
+          Object.keys(incoming).forEach(k => {
+            if (validKeys.has(k) && incoming[k]) {
+              cleaned[k] = true;
+              count++;
+            }
+          });
+          checkedItems = cleaned;
+          safeStorageSet(CHECKLIST_KEY, checkedItems);
+          applyFilters();
+          showToast(`Progresso importado (${count} itens marcados)`);
+        } catch (err) {
+          showToast("Arquivo JSON inválido para importação");
+        } finally {
+          event.target.value = "";
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function downloadFile(content, filename, mimeType) {
+      try {
+        const blob = new Blob([content], { type: mimeType });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement("a");
+        link.href = url;
+        link.download = filename;
+        link.style.display = "none";
+        document.body.appendChild(link);
+        link.click();
+        setTimeout(() => {
+          document.body.removeChild(link);
+          URL.revokeObjectURL(url);
+        }, 1500);
+      } catch (err) {
+        const encodedUri = `data:${mimeType},` + encodeURIComponent(content);
+        const link = document.createElement("a");
+        link.href = encodedUri;
+        link.download = filename;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+      }
+    }
+
+    function printCatalog() {
+      closeAllPopovers();
+      setTimeout(() => {
+        try {
+          window.print();
+        } catch (err) {
+          showToast("Use Ctrl+P (ou Cmd+P) para imprimir ou salvar em PDF");
+        }
+      }, 150);
+    }
+
+    // =========================================================================
+    // CITAÇÃO NO RODAPÉ
+    // =========================================================================
+    function getCitationText(fmt) {
+      if (fmt === "bibtex") {
+        return `@misc{menezes2025catalogo_redis,\n  author = {Menezes, Krissia Mikaelly Lopes and Pereira, Roberto and Melo, Amanda},\n  title = {Catálogo Interativo de Recomendações Sociotécnicas para o Compartilhamento de REDIs},\n  year = {2025},\n  institution = {PPGINF / Universidade Federal do Paraná (UFPR)},\n  url = {https://krissiamenezes.github.io/pesquisa/}\n}`;
+      }
+      return `MENEZES, Krissia Mikaelly Lopes. Catálogo Interativo de Recomendações Sociotécnicas para o Compartilhamento de REDIs. Orientação: Roberto Pereira; Amanda Melo. Curitiba: PPGINF / UFPR, 2025. Disponível em: https://krissiamenezes.github.io/pesquisa/.`;
+    }
+
+    function setCitationFormat(fmt) {
+      citationFormat = fmt;
+      document.getElementById("btn-cite-abnt").setAttribute("aria-pressed", fmt === "abnt" ? "true" : "false");
+      document.getElementById("btn-cite-bibtex").setAttribute("aria-pressed", fmt === "bibtex" ? "true" : "false");
+      document.getElementById("citation-text").textContent = getCitationText(fmt);
+    }
+
+    function copyCitation() {
+      copyTextToClipboard(getCitationText(citationFormat), `Citação ${citationFormat.toUpperCase()} copiada`);
+    }
+
+    // =========================================================================
+    // INICIALIZAÇÃO
+    // =========================================================================
+    window.addEventListener("DOMContentLoaded", () => {
+      const btnA11yMenu = document.getElementById("btn-a11y-menu");
+      const btnExportMenu = document.getElementById("btn-export-menu");
+      const btnExportCsv = document.getElementById("btn-export-csv");
+      const btnExportPrint = document.getElementById("btn-export-print");
+      const btnExportJson = document.getElementById("btn-export-json");
+      const btnImportJson = document.getElementById("btn-import-json");
+      const importInput = document.getElementById("import-json-input");
+
+      if (btnA11yMenu) {
+        btnA11yMenu.addEventListener("click", (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          toggleA11yMenu();
+        });
+      }
+      if (btnExportMenu) {
+        btnExportMenu.addEventListener("click", (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          toggleExportMenu();
+        });
+      }
+      if (btnExportCsv) btnExportCsv.addEventListener("click", (e) => { e.preventDefault(); e.stopPropagation(); exportCSV(); });
+      if (btnExportPrint) btnExportPrint.addEventListener("click", (e) => { e.preventDefault(); e.stopPropagation(); printCatalog(); });
+      if (btnExportJson) btnExportJson.addEventListener("click", (e) => { e.preventDefault(); e.stopPropagation(); exportJSON(); });
+      if (btnImportJson && importInput) {
+        btnImportJson.addEventListener("click", (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          closeAllPopovers();
+          importInput.click();
+        });
+        importInput.addEventListener("change", handleImportJSON);
+      }
+
+      setTheme(userPrefs.theme, true);
+      document.documentElement.style.setProperty("--base-font-size", `${userPrefs.fontSize}px`);
+      const readout = document.getElementById("font-size-readout");
+      if (readout) readout.textContent = `${userPrefs.fontSize}px`;
+      toggleLineSpacing(true);
+      applyShortcutLabels();
+      document.querySelectorAll("[data-shortcut-num]").forEach(link => {
+        link.addEventListener("click", (e) => {
+          e.preventDefault();
+          goToSection(link.dataset.shortcutNum);
+        });
+      });
+      toggleShortcuts(true);
+
+      document.getElementById("filter-perfil").value = userPrefs.perfil;
+      document.getElementById("filter-dimensao").value = userPrefs.dimensao;
+      document.getElementById("filter-nivel").value = userPrefs.nivel;
+      document.getElementById("filter-status").value = userPrefs.status;
+
+      const targetRec = applyStateFromUrl();
+      setCitationFormat("abnt");
+
+      if (targetRec && RECOMMENDATIONS.some(r => r.id === targetRec)) {
+        jumpToCard(targetRec);
+      } else {
+        applyFilters(false);
+      }
+    });
+  </script>
+  <!-- Widget VLibras (Acessibilidade em Libras) -->
+  <div vw class="enabled no-print">
+    <div vw-access-button class="active"></div>
+    <div vw-plugin-wrapper>
+      <div class="vw-plugin-top-wrapper"></div>
+    </div>
+  </div>
+  <script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
+  <script>
+    if (window.VLibras && window.VLibras.Widget) {
+      new window.VLibras.Widget('https://vlibras.gov.br/app');
+    }
+  </script>
+</body>
+</html>
