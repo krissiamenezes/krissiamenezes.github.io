@@ -261,7 +261,7 @@
     }
     .rec-card,
     #area-resultados {
-      scroll-margin-top: 196px;
+      scroll-margin-top: 156px;
     }
 
     /* Barra de busca e filtros fixa abaixo da barra superior */
@@ -775,24 +775,40 @@
       </div>
     </div>
 
-    <!-- Faixa Única de Abas (inspirada na Biblioteca MEC RED) -->
-    <div class="flex items-center gap-5 sm:gap-7 overflow-x-auto border-b" style="border-color: var(--border-color);" role="group" aria-label="Filtrar por Dimensão">
-      <button type="button" onclick="setQuickDim('Todas')" data-quick-dim="Todas" aria-pressed="true" class="dim-tab">
-        <span>Todas</span>
-        <span class="text-[11px] px-1.5 py-0.5 rounded-full surface-subtle text-mut">40</span>
-      </button>
-      <button type="button" onclick="setQuickDim('Plataforma')" data-quick-dim="Plataforma" aria-pressed="false" class="dim-tab">
-        <span>Plataforma</span>
-        <span class="text-[11px] px-1.5 py-0.5 rounded-full surface-subtle text-mut">23</span>
-      </button>
-      <button type="button" onclick="setQuickDim('Recursos')" data-quick-dim="Recursos" aria-pressed="false" class="dim-tab">
-        <span>Recursos</span>
-        <span class="text-[11px] px-1.5 py-0.5 rounded-full surface-subtle text-mut">11</span>
-      </button>
-      <button type="button" onclick="setQuickDim('Partes Interessadas')" data-quick-dim="Partes Interessadas" aria-pressed="false" class="dim-tab">
-        <span>Partes Interessadas</span>
-        <span class="text-[11px] px-1.5 py-0.5 rounded-full surface-subtle text-mut">6</span>
-      </button>
+    <!-- Faixa Única de Abas (esquerda) + Status e Expandir Tudo (direita) -->
+    <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-2 border-b pb-1 lg:pb-0" style="border-color: var(--border-color);">
+      <div class="flex items-center gap-5 sm:gap-7 overflow-x-auto" role="group" aria-label="Filtrar por Dimensão">
+        <button type="button" onclick="setQuickDim('Todas')" data-quick-dim="Todas" aria-pressed="true" class="dim-tab">
+          <span>Todas</span>
+          <span class="text-[11px] px-1.5 py-0.5 rounded-full surface-subtle text-mut">40</span>
+        </button>
+        <button type="button" onclick="setQuickDim('Plataforma')" data-quick-dim="Plataforma" aria-pressed="false" class="dim-tab">
+          <span>Plataforma</span>
+          <span class="text-[11px] px-1.5 py-0.5 rounded-full surface-subtle text-mut">23</span>
+        </button>
+        <button type="button" onclick="setQuickDim('Recursos')" data-quick-dim="Recursos" aria-pressed="false" class="dim-tab">
+          <span>Recursos</span>
+          <span class="text-[11px] px-1.5 py-0.5 rounded-full surface-subtle text-mut">11</span>
+        </button>
+        <button type="button" onclick="setQuickDim('Partes Interessadas')" data-quick-dim="Partes Interessadas" aria-pressed="false" class="dim-tab">
+          <span>Partes Interessadas</span>
+          <span class="text-[11px] px-1.5 py-0.5 rounded-full surface-subtle text-mut">6</span>
+        </button>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between lg:justify-end gap-3 text-xs shrink-0 pb-1 lg:pb-0">
+        <div id="results-summary" class="font-semibold text-sec whitespace-nowrap" aria-live="polite">
+          Exibindo todas as 40 recomendações
+        </div>
+        <div class="flex items-center gap-1.5">
+          <button type="button" id="btn-expand-all" onclick="expandCollapseAll(true)" class="px-2.5 py-1 rounded-lg surface-subtle text-xs font-semibold hover:opacity-80 cursor-pointer whitespace-nowrap">
+            Expandir tudo
+          </button>
+          <button type="button" id="btn-collapse-all" onclick="expandCollapseAll(false)" class="hidden px-2.5 py-1 rounded-lg surface-subtle text-xs font-semibold hover:opacity-80 cursor-pointer whitespace-nowrap">
+            Ocultar detalhes
+          </button>
+        </div>
+      </div>
     </div>
 
     <!-- Gaveta de Filtros Combináveis -->
@@ -832,29 +848,20 @@
 
       <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t text-xs" style="border-color: var(--border-color);">
         <span class="text-mut">Combine os seletores acima para filtrar por múltiplos critérios simultaneamente.</span>
-        <button type="button" onclick="resetAllFilters()" class="font-semibold underline text-mut hover:opacity-80 cursor-pointer">
-          Resetar todos os filtros
-        </button>
+        <div class="flex items-center gap-3">
+          <button type="button" onclick="resetAllFilters()" class="font-semibold underline text-mut hover:opacity-80 cursor-pointer">
+            Resetar todos os filtros
+          </button>
+          <button type="button" onclick="toggleFilterDrawer()" class="px-2.5 py-1 rounded-lg surface-subtle font-semibold inline-flex items-center gap-1 hover:opacity-80 cursor-pointer" style="color: var(--accent);">
+            <span>Recolher</span>
+            <svg class="w-3.5 h-3.5" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="18 15 12 9 6 15"/></svg>
+          </button>
+        </div>
       </div>
     </div>
 
-    <!-- Barra de Status, Expandir Tudo e Chips Ativos -->
-    <div class="flex flex-wrap items-center justify-between gap-2 pt-1 text-xs sm:text-sm">
-      <div class="flex flex-wrap items-center gap-3">
-        <div id="results-summary" class="font-semibold text-sec" aria-live="polite">
-          Exibindo 40 de 40 recomendações
-        </div>
-        <div class="flex items-center gap-1.5">
-          <button type="button" id="btn-expand-all" onclick="expandCollapseAll(true)" class="px-2.5 py-1 rounded-lg surface-subtle text-xs font-semibold hover:opacity-80 cursor-pointer">
-            Expandir tudo
-          </button>
-          <button type="button" id="btn-collapse-all" onclick="expandCollapseAll(false)" class="hidden px-2.5 py-1 rounded-lg surface-subtle text-xs font-semibold hover:opacity-80 cursor-pointer">
-            Ocultar detalhes
-          </button>
-        </div>
-      </div>
-      <div id="active-chips" class="flex flex-wrap items-center gap-1.5"></div>
-    </div>
+    <!-- Chips de Filtros Ativos (aparecem apenas quando há filtros selecionados) -->
+    <div id="active-chips" class="empty:hidden flex flex-wrap items-center justify-end gap-1.5"></div>
     </div>
   </section>
 
