@@ -707,8 +707,8 @@
         <input
                 type="search"
                 id="search-input"
-                placeholder="Buscar por código (REC-P01) ou termo (Libras, offline, Moodle, metadados)..."
-                class="w-full pl-10 pr-20 py-2.5 rounded-xl surface-card text-sm sm:text-base shadow-xs"
+                placeholder="Buscar por código ou termo (Libras, offline)..."
+                class="w-full pl-10 pr-4 py-2.5 rounded-xl surface-card text-sm sm:text-base shadow-xs"
                 oninput="applyFilters()"
         />
         <svg class="w-4 h-4 text-mut absolute left-3.5 top-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
@@ -1930,7 +1930,12 @@
     userPrefs.status = statusFilter;
     savePrefs();
 
+    const searchEl = document.getElementById("search-input");
     document.getElementById("btn-clear-search").classList.toggle("hidden", query.length === 0);
+    if (searchEl) {
+      searchEl.classList.toggle("pr-20", query.length > 0);
+      searchEl.classList.toggle("pr-4", query.length === 0);
+    }
 
     return RECOMMENDATIONS.filter(rec => {
       if (dim !== "Todas" && rec.dimensao !== dim) return false;
@@ -2469,6 +2474,15 @@
     btn.classList.toggle("translate-y-2", !show);
   }
 
+  function updateSearchPlaceholder() {
+    const input = document.getElementById("search-input");
+    if (!input) return;
+    input.placeholder = window.innerWidth < 640
+      ? "Buscar por código ou termo (ex: Libras)..."
+      : "Buscar por código (REC-P01) ou termo (Libras, offline, Moodle, metadados)...";
+  }
+
+  window.addEventListener("resize", updateSearchPlaceholder, { passive: true });
   window.addEventListener("scroll", updateBackToTopVisibility, { passive: true });
 
   window.addEventListener("DOMContentLoaded", () => {
@@ -2493,6 +2507,7 @@
     if (btnReset) btnReset.title = `Restaurar fonte padrão (atual: ${userPrefs.fontSize}px)`;
     toggleLineSpacing(true);
     applyShortcutLabels();
+    updateSearchPlaceholder();
     updateBackToTopVisibility();
     document.querySelectorAll("[data-shortcut-num]").forEach(link => {
       link.addEventListener("click", (e) => {
