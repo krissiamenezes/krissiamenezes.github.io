@@ -253,13 +253,24 @@
     .border-left-rec { border-left: 5px solid var(--dim-rec-border); }
     .border-left-part { border-left: 5px solid var(--dim-part-border); }
 
-    /* Compensação da barra fixa ao rolar para um card */
-    .rec-card,
+    /* Compensação das barras fixas ao rolar */
     #conteudo-principal,
     #painel-filtros,
-    #search-input,
+    #search-input {
+      scroll-margin-top: 56px;
+    }
+    .rec-card,
     #area-resultados {
-      scroll-margin-top: 64px;
+      scroll-margin-top: 196px;
+    }
+
+    /* Barra de busca e filtros fixa abaixo da barra superior */
+    .sticky-filters {
+      position: sticky;
+      top: 44px;
+      z-index: 30;
+      background-color: var(--bg-page);
+      border-bottom: 1px solid var(--border-color);
     }
 
     /* Destaque temporário ao navegar da Matriz ou Deep Link */
@@ -683,8 +694,9 @@
     </div>
   </section>
 
-  <!-- Barra de Comando Priorizada -->
-  <section id="painel-filtros" aria-label="Busca e filtros" class="no-print max-w-6xl w-full mx-auto px-4 sm:px-6 pb-5 space-y-3">
+  <!-- Barra de Comando Priorizada (fixa na rolagem) -->
+  <section id="painel-filtros" aria-label="Busca e filtros" class="no-print sticky-filters w-full mb-5">
+    <div class="max-w-6xl w-full mx-auto px-4 sm:px-6 pt-3 pb-3 space-y-3 max-h-[calc(100vh-50px)] overflow-y-auto">
 
 
 
@@ -842,6 +854,7 @@
         </div>
       </div>
       <div id="active-chips" class="flex flex-wrap items-center gap-1.5"></div>
+    </div>
     </div>
   </section>
 
